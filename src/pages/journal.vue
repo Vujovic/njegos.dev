@@ -1,0 +1,70 @@
+<script setup lang="ts">
+import { useHead } from "@unhead/vue"
+import { computed } from "vue"
+import { useRoute } from "vue-router"
+
+import { allPosts, formatDate } from "../journal"
+
+const route = useRoute()
+const post = computed(() => allPosts.find((entry) => entry.path === route.path))
+
+useHead({
+  title: () => (post.value ? `${post.value.title} · Njegoš Vujović` : "Njegoš Vujović"),
+  meta: [{ name: "description", content: () => post.value?.description ?? "" }],
+})
+</script>
+
+<template>
+  <article class="post">
+    <RouterLink to="/" class="back">← Journal</RouterLink>
+    <header v-if="post" class="header">
+      <h1 class="title">{{ post.title }}</h1>
+      <p class="meta">
+        <time :datetime="post.date.toISOString()">{{ formatDate(post.date) }}</time>
+        <span v-for="tag in post.tags" :key="tag" class="tag">#{{ tag }}</span>
+      </p>
+    </header>
+    <RouterView />
+  </article>
+</template>
+
+<style scoped>
+.back {
+  display: inline-block;
+  margin-bottom: var(--space-8);
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.875rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.back:hover {
+  color: var(--color-heading);
+  border-color: var(--color-text);
+}
+
+.header {
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: var(--space-3);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: 0.8125rem;
+}
+
+.tag {
+  color: var(--color-accent);
+}
+</style>

@@ -38,6 +38,20 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/journal': RouteRecordInfo<
+      '/journal',
+      '/journal',
+      Record<never, never>,
+      Record<never, never>,
+      | '/journal/test'
+    >,
+    '/journal/test': RouteRecordInfo<
+      '/journal/test',
+      '/journal/test',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/resume': RouteRecordInfo<
       '/resume',
       '/resume',
@@ -68,6 +82,23 @@ declare module 'vue-router/auto-routes' {
     'src/pages/index.vue': {
       routes:
         | '/'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/journal.vue': {
+      routes:
+        | '/journal'
+        | '/journal/test'
+      views:
+        | 'default'
+      pathParamNames:
+        | never
+    }
+    'src/pages/journal/test.md': {
+      routes:
+        | '/journal/test'
       views:
         | never
       pathParamNames:

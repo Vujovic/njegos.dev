@@ -10,7 +10,7 @@ import mapPinIcon from "../assets/icons/map-pin.svg?raw"
 import npmIcon from "../assets/icons/npm.svg?raw"
 
 const navItems = [
-  { label: "Journal", to: "/" },
+  { label: "Journal", to: "/", prefix: "/journal/" },
   { label: "Sketches", to: "/sketches" },
   { label: "Resume", to: "/resume" },
 ]
@@ -24,7 +24,11 @@ const links = [
 ]
 
 const route = useRoute()
-const activeIndex = computed(() => navItems.findIndex((item) => item.to === route.path))
+const activeIndex = computed(() =>
+  navItems.findIndex(
+    (item) => item.to === route.path || (item.prefix && route.path.startsWith(item.prefix)),
+  ),
+)
 </script>
 
 <template>
@@ -38,7 +42,13 @@ const activeIndex = computed(() => navItems.findIndex((item) => item.to === rout
     </header>
     <nav class="nav">
       <span class="nav-indicator" :class="{ hidden: activeIndex === -1 }" aria-hidden="true" />
-      <RouterLink v-for="item in navItems" :key="item.to" :to="item.to" class="nav-link">
+      <RouterLink
+        v-for="(item, index) in navItems"
+        :key="item.to"
+        :to="item.to"
+        class="nav-link"
+        :class="{ active: index === activeIndex }"
+      >
         {{ item.label }}
       </RouterLink>
     </nav>
@@ -157,7 +167,7 @@ const activeIndex = computed(() => navItems.findIndex((item) => item.to === rout
   pointer-events: none;
 }
 
-.nav:has(.router-link-exact-active:hover) .nav-indicator {
+.nav:has(.active:hover) .nav-indicator {
   --indicator-angle: 210deg;
   transition:
     transform 0.3s ease,
@@ -178,7 +188,7 @@ const activeIndex = computed(() => navItems.findIndex((item) => item.to === rout
 }
 
 .nav-link:hover,
-.nav-link.router-link-exact-active {
+.nav-link.active {
   color: var(--color-heading);
 }
 
