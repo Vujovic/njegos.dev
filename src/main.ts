@@ -3,6 +3,7 @@ import { routes } from "vue-router/auto-routes"
 
 import App from "./App.vue"
 import CodeBlock from "./components/CodeBlock.vue"
+import SketchEmbed from "./components/SketchEmbed.vue"
 
 import "@fontsource-variable/source-code-pro"
 import "@fontsource-variable/montserrat"
@@ -15,5 +16,6 @@ export const createApp = ViteSSG(
   },
   ({ app }) => {
     app.component("CodeBlock", CodeBlock)
+    app.component("SketchEmbed", SketchEmbed)
   },
 )

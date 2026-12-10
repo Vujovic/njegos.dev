@@ -6,6 +6,16 @@ tags:
   - test
 ---
 
+<script setup lang="ts">
+import orbit from "../../sketches/orbit"
+</script>
+
+## Testing a live canvascraft sketch
+
+<SketchEmbed :sketch="orbit" />
+
+I gasped....
+
 ## A highlighted code block with a copy button
 
 ```ts
@@ -21,3 +31,5 @@ export default defineSketch({
   },
 })
 ```
+
+I gasped....

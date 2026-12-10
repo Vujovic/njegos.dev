@@ -19,6 +19,7 @@ useHead({
     <RouterLink to="/" class="back">← Journal</RouterLink>
     <header v-if="post" class="header">
       <h1 class="title">{{ post.title }}</h1>
+      <p class="description">{{ post.description }}</p>
       <p class="meta">
         <time :datetime="post.date.toISOString()">{{ formatDate(post.date) }}</time>
         <RouterLink v-for="tag in post.tags" :key="tag" :to="`/tags/${tag}`" class="tag">
@@ -56,6 +57,9 @@ useHead({
 
 .title {
   font-size: 2rem;
+}
+
+.description {
   margin-bottom: var(--space-3);
 }
 
