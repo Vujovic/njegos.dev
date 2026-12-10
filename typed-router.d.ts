@@ -66,6 +66,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/tags/[tag]': RouteRecordInfo<
+      '/tags/[tag]',
+      '/tags/:tag',
+      { tag: ParamValue<true> },
+      { tag: ParamValue<false> },
+      | never
+    >,
   }
 
   /**
@@ -119,6 +126,14 @@ declare module 'vue-router/auto-routes' {
         | never
       pathParamNames:
         | never
+    }
+    'src/pages/tags/[tag].vue': {
+      routes:
+        | '/tags/[tag]'
+      views:
+        | never
+      pathParamNames:
+        | 'tag'
     }
   }
 

@@ -10,7 +10,7 @@ import mapPinIcon from "../assets/icons/map-pin.svg?raw"
 import npmIcon from "../assets/icons/npm.svg?raw"
 
 const navItems = [
-  { label: "Journal", to: "/", prefix: "/journal/" },
+  { label: "Journal", to: "/", prefixes: ["/journal/", "/tags/"] },
   { label: "Sketches", to: "/sketches" },
   { label: "Resume", to: "/resume" },
 ]
@@ -26,7 +26,8 @@ const links = [
 const route = useRoute()
 const activeIndex = computed(() =>
   navItems.findIndex(
-    (item) => item.to === route.path || (item.prefix && route.path.startsWith(item.prefix)),
+    (item) =>
+      item.to === route.path || item.prefixes?.some((prefix) => route.path.startsWith(prefix)),
   ),
 )
 </script>

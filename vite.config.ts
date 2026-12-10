@@ -4,6 +4,11 @@ import Markdown from "unplugin-vue-markdown/vite"
 import VueRouter from "vue-router/vite"
 import { defineConfig } from "vite"
 
+import { writeFeeds } from "./scripts/feeds.ts"
+import { readTags } from "./scripts/posts.ts"
+
+let pages: string[] = []
+
 // https://vite.dev/config/
 export default defineConfig({
   devtools: {
@@ -30,4 +35,12 @@ export default defineConfig({
     }),
   ],
   server: { port: 3000 },
+  ssgOptions: {
+    includedRoutes: (paths) => {
+      const staticPaths = paths.filter((path) => !path.includes(":"))
+      pages = staticPaths.filter((path) => !/^\/(journal|tags)(\/|$)/.test(path))
+      return [...staticPaths, ...readTags().map((tag) => `/tags/${tag}`)]
+    },
+    onFinished: () => writeFeeds(pages),
+  },
 })

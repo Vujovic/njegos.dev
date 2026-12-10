@@ -21,7 +21,9 @@ useHead({
       <h1 class="title">{{ post.title }}</h1>
       <p class="meta">
         <time :datetime="post.date.toISOString()">{{ formatDate(post.date) }}</time>
-        <span v-for="tag in post.tags" :key="tag" class="tag">#{{ tag }}</span>
+        <RouterLink v-for="tag in post.tags" :key="tag" :to="`/tags/${tag}`" class="tag">
+          #{{ tag }}
+        </RouterLink>
       </p>
     </header>
     <RouterView />
@@ -66,5 +68,10 @@ useHead({
 
 .tag {
   color: var(--color-accent);
+  transition: color 0.3s;
+}
+
+.tag:hover {
+  color: var(--color-heading);
 }
 </style>
