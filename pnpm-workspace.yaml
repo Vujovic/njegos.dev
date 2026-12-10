@@ -1,4 +1,4 @@
 minimumReleaseAgeExclude:
-  - '@canvascraft/core@0.13.0'
-  - '@canvascraft/panel@0.1.3'
-  - '@canvascraft/vue@0.6.3'
+  - "@canvascraft/core@0.13.0"
+  - "@canvascraft/panel@0.1.3"
+  - "@canvascraft/vue@0.6.3"
