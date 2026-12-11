@@ -50,11 +50,11 @@ declare module 'vue-router/auto-routes' {
       '/journal',
       Record<never, never>,
       Record<never, never>,
-      | '/journal/test'
+      | '/journal/one-drawing-two-files'
     >,
-    '/journal/test': RouteRecordInfo<
-      '/journal/test',
-      '/journal/test',
+    '/journal/one-drawing-two-files': RouteRecordInfo<
+      '/journal/one-drawing-two-files',
+      '/journal/one-drawing-two-files',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -141,15 +141,15 @@ declare module 'vue-router/auto-routes' {
     'src/pages/journal.vue': {
       routes:
         | '/journal'
-        | '/journal/test'
+        | '/journal/one-drawing-two-files'
       views:
         | 'default'
       pathParamNames:
         | never
     }
-    'src/pages/journal/test.md': {
+    'src/pages/journal/one-drawing-two-files.md': {
       routes:
-        | '/journal/test'
+        | '/journal/one-drawing-two-files'
       views:
         | never
       pathParamNames:
