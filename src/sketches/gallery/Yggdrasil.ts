@@ -28,6 +28,7 @@ interface Leaf {
   drift: number
 }
 
+const PACE = 2
 const STEPS_PER_SECOND = 14
 const BLOOM = 3
 const HOLD = 2
@@ -53,10 +54,8 @@ export default defineSketch({
     let kill = 6
     let clock = 0
     let finished = -1
-    let wasDown = false
     let stalled = 0
     let now = 0
-    let pace = 1
 
     const addNode = (position: Point, parent: number, time: number) => {
       const index = nodes.length
@@ -69,8 +68,7 @@ export default defineSketch({
     const start = (width: number, height: number) => {
       random = root.fork("tree")
       const size = Math.min(width, height)
-      pace = clamp(size / 500, 1, 2)
-      step = Math.max(2, size * 0.006)
+      step = size * 0.006
       influence = size * 0.12
       kill = step * 2
       const margin = size * 0.06
@@ -166,20 +164,9 @@ export default defineSketch({
 
     return {
       resize: ({ width, height }) => start(width, height),
-      render: ({ context, width, height, deltaTime, pointer }) => {
-        const delta = Math.min(deltaTime, 0.1) * pace
+      render: ({ context, width, height, deltaTime }) => {
+        const delta = Math.min(deltaTime, 0.1) * PACE
         now += delta
-        if (pointer.down && !wasDown && finished < 0) {
-          for (let i = 0; i < 30; i++) {
-            const angle = random.range(Math.PI * 2)
-            const distance = Math.sqrt(random.value()) * influence * 0.9
-            attractors.push([
-              pointer.x + Math.cos(angle) * distance,
-              pointer.y + Math.sin(angle) * distance,
-            ])
-          }
-        }
-        wasDown = pointer.down
 
         const growth = finished - nodes[0]!.born
 
