@@ -45,4 +45,17 @@ const route = useRoute()
     padding: var(--space-8) var(--space-4);
   }
 }
+
+@media print {
+  .shell {
+    display: block;
+    min-height: 0;
+  }
+
+  .content {
+    max-width: none;
+    padding: 15mm 18mm;
+    box-decoration-break: clone;
+  }
+}
 </style>

@@ -326,4 +326,10 @@ const activeIndex = computed(() =>
     padding-top: var(--space-3);
   }
 }
+
+@media print {
+  .sidebar {
+    display: none;
+  }
+}
 </style>
