@@ -12,6 +12,7 @@ import npmIcon from "../assets/icons/npm.svg?raw"
 const navItems = [
   { label: "Journal", to: "/", prefixes: ["/journal/", "/tags/"] },
   { label: "Sketches", to: "/sketches", prefixes: ["/sketches/"] },
+  { label: "Projects", to: "/projects", prefixes: ["/projects/"] },
   { label: "Resume", to: "/resume" },
 ]
 
@@ -34,13 +35,13 @@ const activeIndex = computed(() =>
 
 <template>
   <aside class="sidebar">
-    <header class="profile">
+    <RouterLink to="/" class="profile">
       <div class="avatar">
         <img src="/avatar.jpg" alt="Njegoš Vujović" width="96" height="96" />
       </div>
       <p class="name">Njegoš Vujović</p>
       <p class="role">Developer</p>
-    </header>
+    </RouterLink>
     <nav class="nav">
       <span class="nav-indicator" :class="{ hidden: activeIndex === -1 }" aria-hidden="true" />
       <RouterLink
@@ -299,7 +300,7 @@ const activeIndex = computed(() =>
   }
 
   .nav {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     padding: var(--space-4);
     border-bottom: 1px solid var(--color-border);
   }

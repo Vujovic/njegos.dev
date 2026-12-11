@@ -32,53 +32,75 @@ declare module 'vue-router/auto-routes' {
    */
   export interface RouteNamedMap {
     '/': RouteRecordInfo<
-      '/',
-      '/',
-      Record<never, never>,
-      Record<never, never>,
-      | never
+        '/',
+        '/',
+        Record<never, never>,
+        Record<never, never>,
+        | never
     >,
     '/journal': RouteRecordInfo<
-      '/journal',
-      '/journal',
-      Record<never, never>,
-      Record<never, never>,
-      | '/journal/test'
+        '/journal',
+        '/journal',
+        Record<never, never>,
+        Record<never, never>,
+        | '/journal/test'
     >,
     '/journal/test': RouteRecordInfo<
-      '/journal/test',
-      '/journal/test',
-      Record<never, never>,
-      Record<never, never>,
-      | never
+        '/journal/test',
+        '/journal/test',
+        Record<never, never>,
+        Record<never, never>,
+        | never
+    >,
+    '/projects': RouteRecordInfo<
+        '/projects',
+        '/projects',
+        Record<never, never>,
+        Record<never, never>,
+        | '/projects/'
+        | '/projects/canvascraft'
+    >,
+    '/projects/': RouteRecordInfo<
+        '/projects/',
+        '/projects',
+        Record<never, never>,
+        Record<never, never>,
+        | never
+    >,
+    '/projects/canvascraft': RouteRecordInfo<
+        '/projects/canvascraft',
+        '/projects/canvascraft',
+        Record<never, never>,
+        Record<never, never>,
+        | never
     >,
     '/resume': RouteRecordInfo<
-      '/resume',
-      '/resume',
-      Record<never, never>,
-      Record<never, never>,
-      | never
+        '/resume',
+        '/resume',
+        Record<never, never>,
+        Record<never, never>,
+        | never
     >,
     '/sketches/': RouteRecordInfo<
-      '/sketches/',
-      '/sketches',
-      Record<never, never>,
-      Record<never, never>,
-      | never
+        '/sketches/',
+        '/sketches',
+        Record<never, never>,
+        Record<never, never>,
+        | never
     >,
     '/sketches/[name]': RouteRecordInfo<
-      '/sketches/[name]',
-      '/sketches/:name',
-      { name: ParamValue<true> },
-      { name: ParamValue<false> },
-      | never
+        '/sketches/[name]',
+        '/sketches/:name',
+        { name: ParamValue<true> },
+        { name: ParamValue<false> },
+        | never
     >,
     '/tags/[tag]': RouteRecordInfo<
-      '/tags/[tag]',
-      '/tags/:tag',
-      { tag: ParamValue<true> },
-      { tag: ParamValue<false> },
-      | never
+        '/tags/[tag]',
+        '/tags/:tag',
+        { tag: ParamValue<true> },
+        { tag: ParamValue<false> },
+        | never
     >,
   }
 
@@ -95,60 +117,86 @@ declare module 'vue-router/auto-routes' {
   export interface _RouteFileInfoMap {
     'src/pages/index.vue': {
       routes:
-        | '/'
+          | '/'
       views:
-        | never
+          | never
       pathParamNames:
-        | never
+          | never
     }
     'src/pages/journal.vue': {
       routes:
-        | '/journal'
-        | '/journal/test'
+          | '/journal'
+          | '/journal/test'
       views:
-        | 'default'
+          | 'default'
       pathParamNames:
-        | never
+          | never
     }
     'src/pages/journal/test.md': {
       routes:
-        | '/journal/test'
+          | '/journal/test'
       views:
-        | never
+          | never
       pathParamNames:
-        | never
+          | never
+    }
+    'src/pages/projects.vue': {
+      routes:
+          | '/projects'
+          | '/projects/'
+          | '/projects/canvascraft'
+      views:
+          | 'default'
+      pathParamNames:
+          | never
+    }
+    'src/pages/projects/index.vue': {
+      routes:
+          | '/projects/'
+      views:
+          | never
+      pathParamNames:
+          | never
+    }
+    'src/pages/projects/canvascraft.md': {
+      routes:
+          | '/projects/canvascraft'
+      views:
+          | never
+      pathParamNames:
+          | never
     }
     'src/pages/resume.vue': {
       routes:
-        | '/resume'
+          | '/resume'
       views:
-        | never
+          | never
       pathParamNames:
-        | never
+          | never
     }
     'src/pages/sketches/index.vue': {
       routes:
-        | '/sketches/'
+          | '/sketches/'
       views:
-        | never
+          | never
       pathParamNames:
-        | never
+          | never
     }
     'src/pages/sketches/[name].vue': {
       routes:
-        | '/sketches/[name]'
+          | '/sketches/[name]'
       views:
-        | never
+          | never
       pathParamNames:
-        | 'name'
+          | 'name'
     }
     'src/pages/tags/[tag].vue': {
       routes:
-        | '/tags/[tag]'
+          | '/tags/[tag]'
       views:
-        | never
+          | never
       pathParamNames:
-        | 'tag'
+          | 'tag'
     }
   }
 
@@ -159,9 +207,9 @@ declare module 'vue-router/auto-routes' {
    * @internal
    */
   export type _RouteNamesForFilePath<FilePath extends string> =
-    _RouteFileInfoMap extends Record<FilePath, infer Info>
-      ? Info['routes']
-      : keyof RouteNamedMap
+      _RouteFileInfoMap extends Record<FilePath, infer Info>
+          ? Info['routes']
+          : keyof RouteNamedMap
 }
 
 export {}
