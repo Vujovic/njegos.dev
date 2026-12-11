@@ -33,7 +33,7 @@ defineProps<{ posts: Post[] }>()
 }
 
 .post:hover {
-  border-color: var(--color-text);
+  border-color: var(--color-accent);
 }
 
 .date {

@@ -6,13 +6,9 @@ tags:
   - test
 ---
 
-<script setup lang="ts">
-import orbit from "../../sketches/orbit"
-</script>
-
 ## Testing a live canvascraft sketch
 
-<SketchEmbed :sketch="orbit" />
+<SketchEmbed name="orbit" />
 
 I gasped....
 

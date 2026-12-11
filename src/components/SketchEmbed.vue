@@ -1,17 +1,24 @@
-<script setup lang="ts" generic="T extends ContextType, P extends ParamSchema">
-import type { ContextType, ParamSchema, SketchDefinition, SketchManager } from "@canvascraft/core"
+<script setup lang="ts">
+import type { ContextType, ParamSchema, SketchManager } from "@canvascraft/core"
 import { Sketch } from "@canvascraft/vue"
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from "vue"
 
-const props = defineProps<{ sketch: SketchDefinition<T, P> }>()
+import { loadSketch, type GallerySketch } from "../gallery"
 
-const embedded = computed(() => ({
-  ...props.sketch,
-  settings: { ...props.sketch.settings, playing: false, hotkeys: false },
-}))
+const props = defineProps<{ name: string }>()
+
+const definition = shallowRef<GallerySketch>()
+
+const embedded = computed(
+  () =>
+    definition.value && {
+      ...definition.value,
+      settings: { ...definition.value.settings, playing: false, hotkeys: false },
+    },
+)
 
 const root = useTemplateRef<HTMLElement>("root")
-const manager = shallowRef<SketchManager<T, P>>()
+const manager = shallowRef<SketchManager<ContextType, ParamSchema>>()
 const visible = ref(false)
 let observer: IntersectionObserver | undefined
 
@@ -20,17 +27,18 @@ const sync = () => {
   else manager.value?.pause()
 }
 
-const onReady = (current: SketchManager<T, P>) => {
+const onReady = (current: SketchManager<ContextType, ParamSchema>) => {
   manager.value = current
   sync()
 }
 
-onMounted(() => {
+onMounted(async () => {
   observer = new IntersectionObserver(([entry]) => {
     visible.value = entry?.isIntersecting ?? false
     sync()
   })
   if (root.value) observer.observe(root.value)
+  definition.value = (await loadSketch(props.name))?.default
 })
 
 onBeforeUnmount(() => observer?.disconnect())
@@ -39,7 +47,7 @@ onBeforeUnmount(() => observer?.disconnect())
 <template>
   <div ref="root" class="sketch-embed">
     <ClientOnly>
-      <Sketch :sketch="embedded" @ready="onReady" />
+      <Sketch v-if="embedded" :sketch="embedded" @ready="onReady" />
     </ClientOnly>
   </div>
 </template>

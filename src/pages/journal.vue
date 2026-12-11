@@ -45,8 +45,8 @@ useHead({
 }
 
 .back:hover {
-  color: var(--color-heading);
-  border-color: var(--color-text);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .header {

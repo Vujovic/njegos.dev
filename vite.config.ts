@@ -6,6 +6,7 @@ import { defineConfig } from "vite"
 
 import { writeFeeds } from "./scripts/feeds.ts"
 import { readTags } from "./scripts/posts.ts"
+import { readGallerySketches } from "./scripts/sketches.ts"
 
 let pages: string[] = []
 
@@ -39,7 +40,11 @@ export default defineConfig({
     includedRoutes: (paths) => {
       const staticPaths = paths.filter((path) => !path.includes(":"))
       pages = staticPaths.filter((path) => !/^\/(journal|tags)(\/|$)/.test(path))
-      return [...staticPaths, ...readTags().map((tag) => `/tags/${tag}`)]
+      return [
+        ...staticPaths,
+        ...readTags().map((tag) => `/tags/${tag}`),
+        ...readGallerySketches().map((name) => `/sketches/${name}`),
+      ]
     },
     onFinished: () => writeFeeds(pages),
   },

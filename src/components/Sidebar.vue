@@ -11,7 +11,7 @@ import npmIcon from "../assets/icons/npm.svg?raw"
 
 const navItems = [
   { label: "Journal", to: "/", prefixes: ["/journal/", "/tags/"] },
-  { label: "Sketches", to: "/sketches" },
+  { label: "Sketches", to: "/sketches", prefixes: ["/sketches/"] },
   { label: "Resume", to: "/resume" },
 ]
 
@@ -53,23 +53,25 @@ const activeIndex = computed(() =>
         {{ item.label }}
       </RouterLink>
     </nav>
-    <a
-      href="https://canvascraft.njegos.dev"
-      class="project"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <img :src="canvascraftLogo" alt="" width="32" height="32" />
-      canvascraft
-    </a>
-    <ul class="links">
-      <li v-for="link in links" :key="link.label">
-        <a :href="link.href" class="link">
-          <span class="link-icon" aria-hidden="true" v-html="link.icon" />
-          {{ link.label }}
-        </a>
-      </li>
-    </ul>
+    <div class="footer">
+      <a
+        href="https://canvascraft.njegos.dev"
+        class="project"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img :src="canvascraftLogo" alt="" width="32" height="32" />
+        canvascraft
+      </a>
+      <ul class="links">
+        <li v-for="link in links" :key="link.label">
+          <a :href="link.href" class="link">
+            <span class="link-icon" aria-hidden="true" v-html="link.icon" />
+            {{ link.label }}
+          </a>
+        </li>
+      </ul>
+    </div>
   </aside>
 </template>
 
@@ -193,13 +195,16 @@ const activeIndex = computed(() =>
   color: var(--color-heading);
 }
 
+.footer {
+  margin-top: auto;
+}
+
 .project {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  margin-top: auto;
   margin-bottom: var(--space-4);
   padding: var(--space-2);
   font-family: var(--font-prose);
@@ -305,21 +310,26 @@ const activeIndex = computed(() =>
     transform: translateX(calc(v-bind(activeIndex) * (100% + var(--space-2))));
   }
 
-  .project {
-    margin-top: var(--space-4);
-  }
-
-  .links {
+  .footer {
     position: fixed;
     right: 0;
     bottom: 0;
     left: 0;
     z-index: 1;
+    padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+
+  .project {
+    margin-bottom: var(--space-3);
+  }
+
+  .links {
     flex-flow: row wrap;
     justify-content: center;
     gap: var(--space-2) var(--space-4);
-    padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
-    background: var(--color-bg);
+    padding-top: var(--space-3);
   }
 }
 </style>

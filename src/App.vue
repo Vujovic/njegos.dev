@@ -1,11 +1,15 @@
 <script setup lang="ts">
+import { useRoute } from "vue-router"
+
 import Sidebar from "./components/Sidebar.vue"
+
+const route = useRoute()
 </script>
 
 <template>
   <div class="shell">
     <Sidebar />
-    <main class="content">
+    <main class="content" :class="{ wide: route.path.startsWith('/sketches/') }">
       <RouterView />
     </main>
   </div>
@@ -25,6 +29,12 @@ import Sidebar from "./components/Sidebar.vue"
   padding: var(--space-12) var(--space-8);
 }
 
+.content.wide {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+}
+
 @media (max-width: 48rem) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
@@ -32,7 +42,7 @@ import Sidebar from "./components/Sidebar.vue"
   }
 
   .content {
-    padding: var(--space-8) var(--space-4) calc(var(--space-16) + var(--space-8));
+    padding: var(--space-8) var(--space-4) calc(var(--space-16) * 2 + var(--space-8));
   }
 }
 </style>

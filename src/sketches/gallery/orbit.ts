@@ -1,5 +1,7 @@
 import { color, defineSketch } from "@canvascraft/core"
 
+export const panel = true
+
 export default defineSketch({
   settings: { background: "#10131c", animate: true, duration: 4 },
   sketch: () => {

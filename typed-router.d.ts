@@ -59,11 +59,18 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/sketches': RouteRecordInfo<
-      '/sketches',
+    '/sketches/': RouteRecordInfo<
+      '/sketches/',
       '/sketches',
       Record<never, never>,
       Record<never, never>,
+      | never
+    >,
+    '/sketches/[name]': RouteRecordInfo<
+      '/sketches/[name]',
+      '/sketches/:name',
+      { name: ParamValue<true> },
+      { name: ParamValue<false> },
       | never
     >,
     '/tags/[tag]': RouteRecordInfo<
@@ -119,13 +126,21 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/sketches.vue': {
+    'src/pages/sketches/index.vue': {
       routes:
-        | '/sketches'
+        | '/sketches/'
       views:
         | never
       pathParamNames:
         | never
+    }
+    'src/pages/sketches/[name].vue': {
+      routes:
+        | '/sketches/[name]'
+      views:
+        | never
+      pathParamNames:
+        | 'name'
     }
     'src/pages/tags/[tag].vue': {
       routes:

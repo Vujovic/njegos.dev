@@ -1,0 +1,44 @@
+<script setup lang="ts">
+import SketchEmbed from "../../components/SketchEmbed.vue"
+import { sketches } from "../../gallery"
+</script>
+
+<template>
+  <h1 class="title">Sketches</h1>
+  <ul class="grid">
+    <li v-for="name in sketches" :key="name">
+      <RouterLink :to="`/sketches/${name}`" class="sketch">
+        <SketchEmbed :name="name" />
+        <p class="name">{{ name }}</p>
+      </RouterLink>
+    </li>
+  </ul>
+</template>
+
+<style scoped>
+.title {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-8);
+}
+
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--space-6);
+}
+
+.sketch {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.name {
+  font-size: 0.875rem;
+  transition: color 0.3s;
+}
+
+.sketch:hover .name {
+  color: var(--color-accent);
+}
+</style>
