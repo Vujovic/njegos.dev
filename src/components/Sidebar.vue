@@ -267,14 +267,11 @@ const activeIndex = computed(() =>
 
 @media (max-width: 48rem) {
   .sidebar {
-    position: static;
-    height: auto;
-    padding: var(--space-4);
-    border-right: none;
-    border-bottom: 1px solid var(--color-border);
+    display: contents;
   }
 
   .profile {
+    margin: var(--space-4) var(--space-4) 0;
     display: grid;
     grid-template-columns: auto 1fr;
     column-gap: var(--space-4);
@@ -303,7 +300,8 @@ const activeIndex = computed(() =>
 
   .nav {
     grid-template-columns: repeat(3, 1fr);
-    padding-top: var(--space-4);
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
   }
 
   .nav-indicator {
@@ -311,14 +309,9 @@ const activeIndex = computed(() =>
   }
 
   .footer {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 1;
-    padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
+    order: 1;
+    padding: var(--space-4);
     border-top: 1px solid var(--color-border);
-    background: var(--color-bg);
   }
 
   .project {

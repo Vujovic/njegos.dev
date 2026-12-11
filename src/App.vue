@@ -38,11 +38,11 @@ const route = useRoute()
 @media (max-width: 48rem) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr auto;
   }
 
   .content {
-    padding: var(--space-8) var(--space-4) calc(var(--space-16) * 2 + var(--space-8));
+    padding: var(--space-8) var(--space-4);
   }
 }
 </style>
