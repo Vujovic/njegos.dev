@@ -90,7 +90,6 @@ onBeforeUnmount(() => observer?.disconnect())
 
 .live {
   opacity: 0;
-  transition: opacity 0.6s;
 }
 
 .live.ready {

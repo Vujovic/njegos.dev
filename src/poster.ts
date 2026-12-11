@@ -6,4 +6,10 @@ import { loadSketch } from "./gallery"
 const name = new URLSearchParams(location.search).get("name") ?? ""
 const sketch = await loadSketch(name)
 
-if (sketch) createApp(() => h(Sketch, { sketch: sketch.default })).mount("#stage")
+if (sketch) {
+  const definition = {
+    ...sketch.default,
+    settings: { ...sketch.default.settings, playing: false },
+  }
+  createApp(() => h(Sketch, { sketch: definition })).mount("#stage")
+}
