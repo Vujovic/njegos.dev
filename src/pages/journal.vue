@@ -1,16 +1,31 @@
 <script setup lang="ts">
-import { useHead } from "@unhead/vue"
+import { useSeoMeta } from "@unhead/vue"
 import { computed } from "vue"
 import { useRoute } from "vue-router"
 
 import { allPosts, formatDate } from "../journal"
+import { site } from "../site"
 
 const route = useRoute()
 const post = computed(() => allPosts.find((entry) => entry.path === route.path))
 
-useHead({
-  title: () => (post.value ? `${post.value.title} · Njegoš Vujović` : "Njegoš Vujović"),
-  meta: [{ name: "description", content: () => post.value?.description ?? "" }],
+useSeoMeta({
+  title: () => (post.value ? `${post.value.title} · ${site.name}` : site.name),
+  ogTitle: () => (post.value ? `${post.value.title} · ${site.name}` : site.name),
+  description: () => post.value?.description,
+  ogDescription: () => post.value?.description,
+  ogType: () => (post.value ? "article" : "website"),
+  articlePublishedTime: () => post.value?.date.toISOString(),
+  articleTag: () => post.value?.tags,
+  ogImage: () =>
+    post.value?.sketch
+      ? {
+          url: `${site.url}/posters/${post.value.sketch}.png`,
+          width: 1280,
+          height: 720,
+          alt: `The ${post.value.sketch} sketch`,
+        }
+      : undefined,
 })
 </script>
 

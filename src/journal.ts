@@ -4,6 +4,7 @@ interface PostModule {
   description: string
   tags?: string[]
   draft?: boolean
+  sketch?: string
 }
 
 export interface Post {
@@ -14,6 +15,7 @@ export interface Post {
   description: string
   tags: string[]
   draft: boolean
+  sketch?: string
 }
 
 const modules = import.meta.glob<PostModule>("./pages/journal/*.md", { eager: true })
@@ -29,6 +31,7 @@ export const allPosts: Post[] = Object.entries(modules)
       description: post.description,
       tags: post.tags ?? [],
       draft: post.draft ?? false,
+      sketch: post.sketch,
     }
   })
   .sort((a, b) => b.date.getTime() - a.date.getTime())

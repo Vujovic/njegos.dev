@@ -1,11 +1,20 @@
 <script setup lang="ts">
+import { useSeoMeta } from "@unhead/vue"
 import { computed } from "vue"
 import { useRoute } from "vue-router"
 
 import { projects } from "../projects"
+import { site } from "../site"
 
 const route = useRoute()
 const project = computed(() => projects.find((entry) => route.path === `/projects/${entry.slug}`))
+
+useSeoMeta({
+  title: () => (project.value ? `${project.value.name} · ${site.name}` : undefined),
+  ogTitle: () => (project.value ? `${project.value.name} · ${site.name}` : undefined),
+  description: () => project.value?.description,
+  ogDescription: () => project.value?.description,
+})
 </script>
 
 <template>

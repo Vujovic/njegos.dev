@@ -1,9 +1,29 @@
 <script setup lang="ts">
+import { useHead, useSeoMeta } from "@unhead/vue"
 import { useRoute } from "vue-router"
 
 import Sidebar from "./components/Sidebar.vue"
+import { site } from "./site"
 
 const route = useRoute()
+const url = () => `${site.url}${route.path}`
+
+useHead({ link: [{ rel: "canonical", href: url }] })
+
+useSeoMeta({
+  description: site.description,
+  ogSiteName: site.name,
+  ogLocale: site.locale,
+  ogType: "website",
+  ogUrl: url,
+  twitterCard: "summary_large_image",
+  ogImage: {
+    url: `${site.url}/posters/og.png`,
+    width: 1200,
+    height: 630,
+    alt: site.name,
+  },
+})
 </script>
 
 <template>

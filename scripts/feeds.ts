@@ -1,10 +1,9 @@
 import { writeFileSync } from "node:fs"
 import { join } from "node:path"
 
+import { site } from "../src/site.ts"
 import { readPosts, readTags } from "./posts.ts"
 
-const site = "https://njegos.dev"
-const author = "Njegoš Vujović"
 const outDir = join(import.meta.dirname, "../dist")
 
 function escape(text: string) {
@@ -19,8 +18,8 @@ function rss() {
   const items = readPosts().map(
     (post) => `    <item>
       <title>${escape(post.title)}</title>
-      <link>${site}/journal/${post.slug}</link>
-      <guid>${site}/journal/${post.slug}</guid>
+      <link>${site.url}/journal/${post.slug}</link>
+      <guid>${site.url}/journal/${post.slug}</guid>
       <pubDate>${post.date.toUTCString()}</pubDate>
       <description>${escape(post.description)}</description>
 ${post.tags.map((tag) => `      <category>${escape(tag)}</category>`).join("\n")}
@@ -30,11 +29,11 @@ ${post.tags.map((tag) => `      <category>${escape(tag)}</category>`).join("\n")
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>${author} · Journal</title>
-    <link>${site}/</link>
+    <title>${site.name} · Journal</title>
+    <link>${site.url}/</link>
     <description>Notes on creative coding, canvascraft and the web.</description>
     <language>en</language>
-    <atom:link href="${site}/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="${site.url}/rss.xml" rel="self" type="application/rss+xml" />
 ${items.join("\n")}
   </channel>
 </rss>
@@ -56,7 +55,7 @@ function sitemap(pages: string[]) {
 ${urls
   .map(
     ({ path, lastmod }) =>
-      `  <url><loc>${site}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`,
+      `  <url><loc>${site.url}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`,
   )
   .join("\n")}
 </urlset>

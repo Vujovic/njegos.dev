@@ -1,15 +1,21 @@
 <script setup lang="ts">
-import { useHead } from "@unhead/vue"
+import { useSeoMeta } from "@unhead/vue"
 import { computed } from "vue"
 import { useRoute } from "vue-router"
 
 import PostList from "../../components/PostList.vue"
 import { posts } from "../../journal"
+import { site } from "../../site"
 
 const route = useRoute("/tags/[tag]")
 const tagged = computed(() => posts.filter((post) => post.tags.includes(route.params.tag)))
 
-useHead({ title: () => `#${route.params.tag} · Njegoš Vujović` })
+useSeoMeta({
+  title: () => `#${route.params.tag} · ${site.name}`,
+  ogTitle: () => `#${route.params.tag} · ${site.name}`,
+  description: () => `Journal posts tagged #${route.params.tag}.`,
+  ogDescription: () => `Journal posts tagged #${route.params.tag}.`,
+})
 </script>
 
 <template>

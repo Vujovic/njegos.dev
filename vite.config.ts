@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+
 import vue from "@vitejs/plugin-vue"
 import { codeToHtml } from "shiki"
 import Markdown from "unplugin-vue-markdown/vite"
@@ -20,6 +22,16 @@ export default defineConfig({
     vue({ include: [/\.vue$/, /\.md$/] }),
     Markdown({
       wrapperClasses: "prose",
+      frontmatterPreprocess(frontmatter, options, id, defaults) {
+        const gallery = readGallerySketches()
+        const sketch = [...readFileSync(id, "utf8").matchAll(/<SketchEmbed\s+name="([^"]+)"/g)]
+          .map((match) => match[1])
+          .find((name) => name !== undefined && gallery.includes(name))
+        return {
+          head: defaults(frontmatter, options),
+          frontmatter: sketch ? { ...frontmatter, sketch } : frontmatter,
+        }
+      },
       markdownSetup(md) {
         const fence = md.renderer.rules.fence
         md.renderer.rules.fence = async (...args) =>
@@ -42,6 +54,7 @@ export default defineConfig({
       pages = staticPaths.filter((path) => !/^\/(journal|tags)(\/|$)/.test(path))
       return [
         ...staticPaths,
+        "/404",
         ...readTags().map((tag) => `/tags/${tag}`),
         ...readGallerySketches().map((name) => `/sketches/${name}`),
       ]

@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite-ssg build",
+    "build": "vue-tsc -b && pnpm posters && vite-ssg build",
     "preview": "vite preview",
     "posters": "node scripts/posters.ts",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
-    "fmt:check": "oxfmt --check"
+    "fmt:check": "oxfmt --check",
+    "check": "npx vue-tsc -b && pnpm lint && pnpm fmt:check"
   },
   "dependencies": {
     "@canvascraft/core": "^0.13.0",
@@ -23,6 +24,7 @@
     "vue-router": "^5.6.1"
   },
   "devDependencies": {
+    "@sparticuz/chromium": "^158.0.1",
     "@types/node": "^26.6.6",
     "@vitejs/devtools": "^0.8.3",
     "@vitejs/devtools-rolldown": "^0.8.3",

@@ -12,7 +12,7 @@ import "./style.css"
 export const createApp = ViteSSG(
   App,
   {
-    routes: [{ path: "/journal", redirect: "/" }, ...routes],
+    routes: [{ path: "/journal", redirect: "/" }, { path: "/tags", redirect: "/" }, ...routes],
   },
   ({ app }) => {
     app.component("CodeBlock", CodeBlock)

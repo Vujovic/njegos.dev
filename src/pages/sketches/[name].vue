@@ -1,19 +1,31 @@
 <script setup lang="ts">
 import { Sketch } from "@canvascraft/vue"
-import { useHead } from "@unhead/vue"
+import { useSeoMeta } from "@unhead/vue"
 import { onMounted, shallowRef } from "vue"
 import { useRoute } from "vue-router"
 
 import { postsUsing } from "../../backlinks"
 import PostList from "../../components/PostList.vue"
 import { loadSketch, sketches, type SketchModule } from "../../gallery"
+import { site } from "../../site"
 
 const route = useRoute("/sketches/[name]")
 const name = route.params.name
 const sketch = shallowRef<SketchModule>()
 const usedIn = postsUsing(name)
 
-useHead({ title: `${name} · Njegoš Vujović` })
+useSeoMeta({
+  title: `${name} · ${site.name}`,
+  ogTitle: `${name} · ${site.name}`,
+  description: `${name}, a live canvascraft sketch.`,
+  ogDescription: `${name}, a live canvascraft sketch.`,
+  ogImage: {
+    url: `${site.url}/posters/${name}.png`,
+    width: 1280,
+    height: 720,
+    alt: `The ${name} sketch`,
+  },
+})
 
 onMounted(async () => {
   if (sketches.includes(name)) sketch.value = await loadSketch(name)

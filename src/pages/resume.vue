@@ -1,4 +1,15 @@
 <script setup lang="ts">
+import { useSeoMeta } from "@unhead/vue"
+
+import { site } from "../site"
+
+useSeoMeta({
+  title: `Resume · ${site.name}`,
+  ogTitle: `Resume · ${site.name}`,
+  description: `Resume of ${site.name}, software developer in Sarajevo.`,
+  ogDescription: `Resume of ${site.name}, software developer in Sarajevo.`,
+})
+
 const start = new Date(2017, 8)
 const now = new Date()
 const years = now.getFullYear() - start.getFullYear() - (now.getMonth() < start.getMonth() ? 1 : 0)
