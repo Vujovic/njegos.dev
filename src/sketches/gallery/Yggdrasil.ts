@@ -1,5 +1,6 @@
 import {
   clamp,
+  color,
   createQuadtree,
   createRandom,
   defineSketch,
@@ -29,16 +30,17 @@ interface Leaf {
 
 const STEPS_PER_SECOND = 14
 const BLOOM = 3
-const HOLD = 6
+const HOLD = 2
 const FALL = 3.5
-const LEAF_COLORS = ["#5fae8c", "#7cc2a0", "#4d9a86", "#8fcfae"]
+const LEAF_COLORS = [0, 1 / 3, 2 / 3, 1].map((t) =>
+  color.toCss(color.gradient(["#e75a51", "#3457d5"], t)),
+)
 
 export default defineSketch({
-  settings: { background: "#0b0f12", animate: true },
+  settings: { background: "#121518", animate: true },
   sketch: () => {
     const root = createRandom("veins")
-    let round = 0
-    let random = root.fork("round-0")
+    let random = root.fork("tree")
     let nodes: Node[] = []
     let attractors: Point[] = []
     let leaves: Leaf[] = []
@@ -52,6 +54,9 @@ export default defineSketch({
     let clock = 0
     let finished = -1
     let wasDown = false
+    let stalled = 0
+    let now = 0
+    let pace = 1
 
     const addNode = (position: Point, parent: number, time: number) => {
       const index = nodes.length
@@ -61,9 +66,10 @@ export default defineSketch({
       return index
     }
 
-    const start = (width: number, height: number, time: number) => {
-      random = root.fork(`round-${round++}`)
+    const start = (width: number, height: number) => {
+      random = root.fork("tree")
       const size = Math.min(width, height)
+      pace = clamp(size / 500, 1, 2)
       step = Math.max(2, size * 0.006)
       influence = size * 0.12
       kill = step * 2
@@ -85,10 +91,11 @@ export default defineSketch({
       addNode(
         [width / 2 + Math.cos(angle) * offset, height / 2 + Math.sin(angle) * offset],
         -1,
-        time,
+        now,
       )
       clock = 0
       finished = -1
+      stalled = 0
     }
 
     const grow = (time: number) => {
@@ -122,8 +129,10 @@ export default defineSketch({
         addNode([x + Math.cos(angle) * step, y + Math.sin(angle) * step], index, time)
       }
 
+      const left = attractors.length
       attractors = attractors.filter((attractor) => tree.nearest(attractor, kill) === undefined)
-      return true
+      stalled = attractors.length === left ? stalled + 1 : 0
+      return stalled < STEPS_PER_SECOND * 3
     }
 
     const sprout = () => {
@@ -156,8 +165,10 @@ export default defineSketch({
     }
 
     return {
-      resize: ({ width, height, time }) => start(width, height, time),
-      render: ({ context, width, height, time, deltaTime, pointer }) => {
+      resize: ({ width, height }) => start(width, height),
+      render: ({ context, width, height, deltaTime, pointer }) => {
+        const delta = Math.min(deltaTime, 0.1) * pace
+        now += delta
         if (pointer.down && !wasDown && finished < 0) {
           for (let i = 0; i < 30; i++) {
             const angle = random.range(Math.PI * 2)
@@ -170,41 +181,62 @@ export default defineSketch({
         }
         wasDown = pointer.down
 
+        const growth = finished - nodes[0]!.born
+
         if (finished < 0) {
-          clock += Math.min(deltaTime, 0.1) * STEPS_PER_SECOND
+          clock += delta * STEPS_PER_SECOND
           while (clock >= 1) {
             clock--
-            if (!grow(time)) {
-              finished = time
+            if (!grow(now)) {
+              finished = now
               sprout()
               break
             }
           }
-        } else if (time - finished > BLOOM + HOLD + FALL) {
-          start(width, height, time)
+        } else if (now - finished > BLOOM + HOLD + FALL + growth) {
+          start(width, height)
         }
 
-        const since = finished < 0 ? 0 : time - finished
+        const since = finished < 0 ? 0 : now - finished
         const falling = clamp((since - BLOOM - HOLD) / FALL)
         const fade = 1 - falling
+        const rewind = finished < 0 ? 0 : clamp((since - BLOOM - HOLD - FALL) / growth)
 
-        context.fillStyle = `rgb(200 230 235 / ${0.12 * fade})`
+        context.fillStyle = `rgb(156 168 180 / ${0.2 * fade})`
         for (const [x, y] of attractors) {
           context.beginPath()
           context.arc(x, y, 1.4, 0, Math.PI * 2)
           context.fill()
         }
 
+        const heights = nodes.map(() => 0)
+        for (let index = nodes.length - 1; index > 0; index--) {
+          const parent = nodes[index]!.parent
+          heights[parent] = Math.max(heights[parent]!, heights[index]! + 1)
+        }
+        const retracted = rewind * (heights[0]! + 1)
+        const shown = heights.map((depth) => clamp(depth + 1 - retracted))
+
+        const weights = nodes.map(() => 0)
+        for (let index = nodes.length - 1; index >= 0; index--) {
+          if (shown[index]! <= 0) continue
+          weights[index]!++
+          const parent = nodes[index]!.parent
+          if (parent >= 0) weights[parent]! += weights[index]!
+        }
+
         context.lineCap = "round"
-        for (const node of nodes) {
-          if (node.parent < 0) continue
+        for (const [index, node] of nodes.entries()) {
+          if (node.parent < 0 || shown[index]! <= 0) continue
           const parent = nodes[node.parent]!
-          const fresh = clamp((time - node.born) / 0.6)
-          context.lineWidth = Math.min(6, 0.6 + Math.sqrt(node.weight) * 0.22)
-          context.strokeStyle = `rgb(150 215 222 / ${(0.35 + 0.5 * fresh) * fade})`
+          const fresh = clamp((now - node.born) / 0.6)
+          const [px, py] = parent.position
+          const [x, y] = node.position
+          context.lineWidth = Math.min(6, 0.6 + Math.sqrt(weights[index]!) * 0.22)
+          context.strokeStyle = `rgb(156 168 180 / ${0.35 + 0.5 * fresh})`
           context.beginPath()
-          context.moveTo(parent.position[0], parent.position[1])
-          context.lineTo(node.position[0], node.position[1])
+          context.moveTo(px, py)
+          context.lineTo(px + (x - px) * shown[index]!, py + (y - py) * shown[index]!)
           context.stroke()
         }
 
@@ -217,18 +249,18 @@ export default defineSketch({
           context.save()
           context.translate(
             leaf.position[0] + leaf.drift * drop * height * 0.08,
-            leaf.position[1] + drop * height * 0.35,
+            leaf.position[1] + drop * height * 1.3,
           )
           context.rotate(leaf.angle + leaf.spin * drop)
-          context.globalAlpha = 0.8 * (1 - drop)
+          context.globalAlpha = 0.8
           context.fillStyle = leaf.color
           context.beginPath()
           context.moveTo(0, 0)
           context.quadraticCurveTo(length * 0.45, half, length, 0)
           context.quadraticCurveTo(length * 0.45, -half, 0, 0)
           context.fill()
-          context.globalAlpha = 0.35 * (1 - drop)
-          context.strokeStyle = "#0b0f12"
+          context.globalAlpha = 0.35
+          context.strokeStyle = "#121518"
           context.lineWidth = 0.6
           context.beginPath()
           context.moveTo(length * 0.1, 0)

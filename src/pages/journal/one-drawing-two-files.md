@@ -7,7 +7,7 @@ tags:
   - svg
 ---
 
-While building canvascraft, I got curious whether SVG can be exported from a canvas. I had an idea in my head, so I checked out similar tools (canvas-sketch, p5.js-svg) to see if they did it like I imagined. The answer was definitely not, but I got curious as to why, and so my adventure of adding SVG export to canvascraft began. The steps it took to get a working export were not exactly what I expected, and not everything went smoothly.
+While building [canvascraft](https://canvascraft.njegos.dev), I got curious whether SVG can be exported from a canvas. I had an idea in my head, so I checked out similar tools (canvas-sketch, p5.js-svg) to see if they did it like I imagined. The answer was definitely not, but I got curious as to why, and so my adventure of adding SVG export to canvascraft began. The steps it took to get a working export were not exactly what I expected, and not everything went smoothly.
 
 The first version came together rather quickly. I made a stand-in for the canvas context that writes down every drawing call: **`moveTo`**, **`lineTo`** and **`arc`** build up a path, and every **`fill`** or **`stroke`** turns the path into an SVG **`<path>`** with the current color and line width. I tried it out with a sketch, exported it as SVG, opened it in Figma, and there it was, the same picture as on the canvas. The excitement grew, but a thought kept nagging at me: _It can't be that easy, or everyone would do it this way_. So it was time to start looking for trouble. And if the goal was to find issues with this approach, I did exceedingly well.
 

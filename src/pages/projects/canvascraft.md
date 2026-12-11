@@ -1,4 +1,4 @@
-<SketchEmbed name="orbit" />
+<SketchEmbed name="Yggdrasil" />
 
 Creative coding in TypeScript. canvascraft gives a sketch an animation loop, typed params with undo, seeded randomness and noise, and export to PNG, SVG, GIF or a zip of frames.
 
