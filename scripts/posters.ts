@@ -5,7 +5,7 @@ import sparticuz from "@sparticuz/chromium"
 import { chromium } from "playwright"
 import { createServer } from "vite"
 
-import { readGallerySketches } from "./sketches.ts"
+import { readAllSketches } from "./sketches.ts"
 
 const outDir = join(import.meta.dirname, "../public/posters")
 
@@ -21,17 +21,9 @@ const page = await browser.newPage({ deviceScaleFactor: 2 })
 rmSync(outDir, { recursive: true, force: true })
 mkdirSync(outDir, { recursive: true })
 
-for (const name of readGallerySketches()) {
-  await page.goto(`${server.resolvedUrls?.local[0]}sketches/${name}`)
-  const stage = page.locator(".stage")
-  await stage.evaluate((element) => {
-    element.style.flex = "none"
-    element.style.border = "none"
-    element.style.width = "640px"
-    element.style.height = "360px"
-    element.style.minHeight = "0"
-  })
-  const canvas = stage.locator("canvas")
+for (const name of readAllSketches()) {
+  await page.goto(`${server.resolvedUrls?.local[0]}poster.html?name=${name}`)
+  const canvas = page.locator("#stage canvas")
   await canvas.waitFor()
   await page.waitForTimeout(500)
   const images = await canvas.evaluate((element: HTMLCanvasElement) => ({

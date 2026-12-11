@@ -18,7 +18,7 @@ useSeoMeta({
   <ul class="grid">
     <li v-for="name in sketches" :key="name">
       <RouterLink :to="`/sketches/${name}`" class="sketch">
-        <SketchEmbed :name="name" :poster="`/posters/${name}.webp`" />
+        <SketchEmbed :name="name" />
         <p class="name">{{ name }}</p>
       </RouterLink>
     </li>

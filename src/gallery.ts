@@ -13,6 +13,8 @@ const nameOf = (file: string) => file.slice(file.lastIndexOf("/") + 1, -".ts".le
 
 const loaders = new Map(Object.entries(modules).map(([file, load]) => [nameOf(file), load]))
 
+export const allSketches = [...loaders.keys()]
+
 export const sketches = Object.keys(modules)
   .filter((file) => file.startsWith("./sketches/gallery/"))
   .map(nameOf)

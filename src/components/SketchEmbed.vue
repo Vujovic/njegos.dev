@@ -3,9 +3,13 @@ import type { ContextType, ParamSchema, SketchManager } from "@canvascraft/core"
 import { Sketch } from "@canvascraft/vue"
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from "vue"
 
-import { loadSketch, type GallerySketch } from "../gallery"
+import { allSketches, loadSketch, type GallerySketch } from "../gallery"
 
-const props = defineProps<{ name: string; poster?: string }>()
+const props = defineProps<{ name: string }>()
+
+const poster = computed(() =>
+  allSketches.includes(props.name) ? `/posters/${props.name}.webp` : undefined,
+)
 
 const definition = shallowRef<GallerySketch>()
 
