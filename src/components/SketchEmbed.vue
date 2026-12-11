@@ -5,7 +5,7 @@ import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef }
 
 import { loadSketch, type GallerySketch } from "../gallery"
 
-const props = defineProps<{ name: string }>()
+const props = defineProps<{ name: string; poster?: string }>()
 
 const definition = shallowRef<GallerySketch>()
 
@@ -21,6 +21,13 @@ const root = useTemplateRef<HTMLElement>("root")
 const manager = shallowRef<SketchManager<ContextType, ParamSchema>>()
 const visible = ref(false)
 let observer: IntersectionObserver | undefined
+let loading = false
+
+const load = async () => {
+  if (loading) return
+  loading = true
+  definition.value = (await loadSketch(props.name))?.default
+}
 
 const sync = () => {
   if (visible.value) manager.value?.play()
@@ -32,13 +39,13 @@ const onReady = (current: SketchManager<ContextType, ParamSchema>) => {
   sync()
 }
 
-onMounted(async () => {
+onMounted(() => {
   observer = new IntersectionObserver(([entry]) => {
     visible.value = entry?.isIntersecting ?? false
+    if (visible.value) load()
     sync()
   })
   if (root.value) observer.observe(root.value)
-  definition.value = (await loadSketch(props.name))?.default
 })
 
 onBeforeUnmount(() => observer?.disconnect())
@@ -46,8 +53,11 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <template>
   <div ref="root" class="sketch-embed">
+    <img v-if="poster" :src="poster" alt="" class="poster" />
     <ClientOnly>
-      <Sketch v-if="embedded" :sketch="embedded" @ready="onReady" />
+      <div v-if="embedded" class="live" :class="{ ready: manager }">
+        <Sketch :sketch="embedded" @ready="onReady" />
+      </div>
     </ClientOnly>
   </div>
 </template>
@@ -59,5 +69,27 @@ onBeforeUnmount(() => observer?.disconnect())
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   overflow: hidden;
+  position: relative;
+}
+
+.poster,
+.live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.poster {
+  object-fit: cover;
+}
+
+.live {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.live.ready {
+  opacity: 1;
 }
 </style>

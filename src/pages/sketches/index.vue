@@ -8,7 +8,7 @@ import { sketches } from "../../gallery"
   <ul class="grid">
     <li v-for="name in sketches" :key="name">
       <RouterLink :to="`/sketches/${name}`" class="sketch">
-        <SketchEmbed :name="name" />
+        <SketchEmbed :name="name" :poster="`/posters/${name}.webp`" />
         <p class="name">{{ name }}</p>
       </RouterLink>
     </li>
