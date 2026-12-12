@@ -121,7 +121,7 @@ There is one catch that I couldn't get around. If the path is built outside of r
 
 Both of these are fine on their own. **`context.clip()`** turns the current path into a stencil, and everything drawn in it shows up inside that shape. So I simply wrapped everything after the clip into a group with a **`clip-path`**.
 
-With blending (**`globalCompositeOperation = "multiply"`**), a shape doesn't simply cover what's under it but also mixes its colors iwth it. In SVGs you get the same result with **`mix-blend-mode: multiply`** on the shape, and it mixes with everything drawn before it.
+With blending (**`globalCompositeOperation = "multiply"`**), a shape doesn't simply cover what's under it but also mixes its colors with it. In SVGs you get the same result with **`mix-blend-mode: multiply`** on the shape, and it mixes with everything drawn before it.
 
 The struggles start when you use both at once:
 
@@ -159,7 +159,7 @@ Clips inside of clips still need to work, so each **`clipPath`** points to the o
 
 ## Obstacle 4 - Shadow math
 
-The next big obstacle were shadows. SVG has shadows, but they work very differently from canvas shadows (**`shadowBlur`**, **`shadowColor`**, **`shadowOffsetX`**...). Closes to this an SVG has is a **`<filter>`**, basically a recipe of steps like blur this, move it a bit, color it and put the shape back on top. Every shape with a shadow points to one of those recipes.
+The next big obstacle were shadows. SVG has shadows, but they work very differently from canvas shadows (**`shadowBlur`**, **`shadowColor`**, **`shadowOffsetX`**...). Closest to this an SVG has is a **`<filter>`**, basically a recipe of steps like blur this, move it a bit, color it and put the shape back on top. Every shape with a shadow points to one of those recipes.
 
 But a hundred circles that all have the same shadow shouldn't end up with a hundred identical recipes in the file. So I reused them.
 
@@ -206,3 +206,69 @@ filter = "drop-shadow(4px 4px 10px black)"
 Naturally, I halved its blur too. It looked right, and I almost shipped it. But after some investigation I found out that **`drop-shadow()`** doesn't follow the canvas rule. Its blur is already the SVG value, so halving it made every drop shadow a little to sharp. The difference was 0.04% of the pixels, far too small to spot by eye (mine at least).
 
 So how did I catch it? That's where the pixel counting comes in.
+
+## Testing it
+
+Now that we established that my eyes can't be trusted, I needed something that could. Every feature got a test that runs in a real browser and does the same thing each time:
+
+1. Draw a scene on a canvas
+2. Draw the same scene through the recorder and load the SVG it makes
+3. Put both on a 200 x 200 canvas and compare them pixel by pixel
+
+On a canvas, every pixel is four numbers from 0 to 255. They represent red, green, blue and alpha (yes even alpha is 0 to 255). Since both are drawn on white, every pixel is fully opaque, so only red, green and blue need checking. Canvas and SVG never smooth the edges of a shape in exactly the same way, so a tiny difference has to do. A pixel only counts as wrong when one of its numbers is off by more than 64:
+
+```ts
+// Simplified for the post
+function wrongPixels(canvasPixels, svgPixels) {
+  let wrong = 0
+
+  // four numbers per pixel: red, green, blue, alpha (skipped, always opaque on white)
+  for (let i = 0; i < canvasPixels.length; i += 4) {
+    const off = [0, 1, 2].some(
+      (channel) => Math.abs(canvasPixels[i + channel] - svgPixels[i + channel]) > 64,
+    )
+    if (off) wrong++
+  }
+
+  // the share of pixels that are wrong
+  return wrong / (canvasPixels.length / 4)
+}
+```
+
+A test fails when more than 0.5% of the pixels are wrong. The one with text gets 1%, because text edges differ the most, and filters and blend modes only get 0.02%. Most scenes came out at exactly 0 (yay).
+
+Sometimes a test doesn't check what you think it does, so I broke each feature on purpose and made sure the tests went red. This is where I got the 2.25% back in Obstacle 3, and the shadows blur at 0.04%, small enough for my eyes, but not for the test.
+
+## Smaller surprises
+
+Not everything was an odyssey. Some things were small annoying surprises which I will also list here in case someone ever goes on a similar journey.
+
+### textBaseline
+
+In canvas, **`textBaseline`** decides which part of the text sits on the **`y`** you give it (top, middle, bottom, alphabetic line). SVG has **`dominant-baseline`** which does the same thing so I mapped one to the other but, of course, they don't agree everywhere so sometimes the text ended up a few pixels higher or lower than on the canvas. So I had to forget about the mapping and ask the canvas where the alphabetic line is and move the text by that much:
+
+```ts
+// ask canvas how far the letters' baseline is from the one you picked
+const { alphabeticBaseline } = context.measureText(text)
+
+// SVG text sits on the alphabetic baseline by default, so just shift it
+const svgY = y - alphabeticBaseline
+```
+
+### clearRect
+
+Most animations start every frame by wiping the canvas:
+
+```ts
+context.clearRect(0, 0, width, height)
+```
+
+In the recorder I simply throw away every shape recorded so far. But **`clearRect`** can also clear just part of the canvas, like punching a hole in what's already drawn. SVG has no simple way to do that (it would need a mask over everything drawn so far, but not after), so a partial **`clearRect`** goes on the list of things that stop the export with an error.
+
+## The takeaway
+
+Canvas and SVG look like they speak the same language, but they keep disagreeing on the small stuff like where the text sits, what a blur means, what a group does to blending...
+
+So was this whole thing worth it? Yes, ranting aside, I had a blast figuring out how they both work in some of these things you wouldn't normally think about. And I can draw in a canvas and export it to SVG without worrying if something is left out.
+
+And if you're wondering what canvascraft can and can't export as SVG you can [read it here](https://canvascraft.njegos.dev/guide/export.html#save-as-svg).
