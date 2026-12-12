@@ -1,16 +1,13 @@
 <script setup lang="ts">
-import { useSeoMeta } from "@unhead/vue"
-
 import SketchEmbed from "../../components/SketchEmbed.vue"
 import { sketches } from "../../gallery"
+import { usePageMeta } from "../../meta"
 import { site } from "../../site"
 
-useSeoMeta({
-  title: `Sketches · ${site.name}`,
-  ogTitle: `Sketches · ${site.name}`,
-  description: "Creative coding sketches made with canvascraft. Open one to play with it live.",
-  ogDescription: "Creative coding sketches made with canvascraft. Open one to play with it live.",
-})
+usePageMeta(
+  `Sketches · ${site.name}`,
+  "Creative coding sketches made with canvascraft. Open one to play with it live.",
+)
 </script>
 
 <template>

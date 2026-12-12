@@ -9,14 +9,11 @@ import { defineConfig } from "vite"
 import { writeFeeds } from "./scripts/feeds.ts"
 import { readTags } from "./scripts/posts.ts"
 import { readGallerySketches } from "./scripts/sketches.ts"
+import { embeddedSketches } from "./src/embeds.ts"
 
 let pages: string[] = []
 
-// https://vite.dev/config/
 export default defineConfig({
-  devtools: {
-    apply: "serve",
-  },
   plugins: [
     VueRouter({ caseSensitive: true, extensions: [".vue", ".md"] }),
     vue({ include: [/\.vue$/, /\.md$/] }),
@@ -24,15 +21,23 @@ export default defineConfig({
       wrapperClasses: "prose",
       frontmatterPreprocess(frontmatter, options, id, defaults) {
         const gallery = readGallerySketches()
-        const sketch = [...readFileSync(id, "utf8").matchAll(/<SketchEmbed\s+name="([^"]+)"/g)]
-          .map((match) => match[1])
-          .find((name) => name !== undefined && gallery.includes(name))
+        const sketch = embeddedSketches(readFileSync(id, "utf8")).find((name) =>
+          gallery.includes(name),
+        )
         return {
           head: defaults(frontmatter, options),
           frontmatter: sketch ? { ...frontmatter, sketch } : frontmatter,
         }
       },
       markdownSetup(md) {
+        md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
+          const token = tokens[idx]
+          if (token?.attrGet("href")?.startsWith("http")) {
+            token.attrSet("target", "_blank")
+            token.attrSet("rel", "noopener noreferrer")
+          }
+          return self.renderToken(tokens, idx, options, env)
+        }
         const fence = md.renderer.rules.fence
         md.renderer.rules.fence = async (...args) =>
           `<CodeBlock>${await fence?.(...args)}</CodeBlock>`

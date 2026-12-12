@@ -1,16 +1,10 @@
 <script setup lang="ts">
-import { useSeoMeta } from "@unhead/vue"
-
 import PostList from "../components/PostList.vue"
 import { posts } from "../journal"
+import { usePageMeta } from "../meta"
 import { site } from "../site"
 
-useSeoMeta({
-  title: site.name,
-  ogTitle: site.name,
-  description: "Notes on creative coding, canvascraft and the web.",
-  ogDescription: "Notes on creative coding, canvascraft and the web.",
-})
+usePageMeta(site.name, site.journalDescription)
 </script>
 
 <template>

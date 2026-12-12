@@ -8,6 +8,7 @@ import linkedinIcon from "../assets/icons/linkedin.svg?raw"
 import mailIcon from "../assets/icons/mail.svg?raw"
 import mapPinIcon from "../assets/icons/map-pin.svg?raw"
 import npmIcon from "../assets/icons/npm.svg?raw"
+import { site } from "../site"
 
 const navItems = [
   { label: "Journal", to: "/", prefixes: ["/journal/", "/tags/"] },
@@ -18,7 +19,7 @@ const navItems = [
 
 const links = [
   { label: "Sarajevo", icon: mapPinIcon },
-  { label: "hello@njegos.dev", icon: mailIcon, href: "mailto:hello@njegos.dev" },
+  { label: site.email, icon: mailIcon, href: `mailto:${site.email}` },
   { label: "/ vujovic", icon: githubIcon, href: "https://github.com/Vujovic" },
   { label: "/ in / njegos", icon: linkedinIcon, href: "https://www.linkedin.com/in/njegos" },
   { label: "/ ~vujovic", icon: npmIcon, href: "https://www.npmjs.com/~vujovic" },
@@ -37,9 +38,9 @@ const activeIndex = computed(() =>
   <aside class="sidebar">
     <RouterLink to="/" class="profile">
       <div class="avatar">
-        <img src="/avatar.jpg" alt="Njegoš Vujović" width="96" height="96" />
+        <img src="/avatar.jpg" :alt="site.name" width="96" height="96" />
       </div>
-      <p class="name">Njegoš Vujović</p>
+      <p class="name">{{ site.name }}</p>
       <p class="role">Developer</p>
     </RouterLink>
     <nav class="nav">
@@ -66,7 +67,12 @@ const activeIndex = computed(() =>
       </a>
       <ul class="links">
         <li v-for="link in links" :key="link.label">
-          <a :href="link.href" class="link">
+          <a
+            :href="link.href"
+            :target="link.href?.startsWith('http') ? '_blank' : undefined"
+            :rel="link.href?.startsWith('http') ? 'noopener noreferrer' : undefined"
+            class="link"
+          >
             <span class="link-icon" aria-hidden="true" v-html="link.icon" />
             {{ link.label }}
           </a>

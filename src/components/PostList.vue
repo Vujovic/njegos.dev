@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { formatDate, type Post } from "../journal"
+import { formatDate } from "../journal"
+import type { Post } from "../post"
 
 defineProps<{ posts: Post[] }>()
 </script>

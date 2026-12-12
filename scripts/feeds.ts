@@ -31,7 +31,7 @@ ${post.tags.map((tag) => `      <category>${escape(tag)}</category>`).join("\n")
   <channel>
     <title>${site.name} · Journal</title>
     <link>${site.url}/</link>
-    <description>Notes on creative coding, canvascraft and the web.</description>
+    <description>${site.journalDescription}</description>
     <language>en</language>
     <atom:link href="${site.url}/rss.xml" rel="self" type="application/rss+xml" />
 ${items.join("\n")}

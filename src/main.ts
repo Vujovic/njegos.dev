@@ -7,6 +7,7 @@ import SketchEmbed from "./components/SketchEmbed.vue"
 
 import "@fontsource-variable/source-code-pro"
 import "@fontsource-variable/montserrat"
+import "@fontsource-variable/montserrat/wght-italic.css"
 import "./style.css"
 
 export const createApp = ViteSSG(

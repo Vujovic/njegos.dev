@@ -1,22 +1,14 @@
 <script setup lang="ts">
-import { useSeoMeta } from "@unhead/vue"
+import { usePageMeta } from "../meta"
+import { site, yearsOfExperience } from "../site"
 
-import { site } from "../site"
+usePageMeta(`Resume · ${site.name}`, `Resume of ${site.name}, software developer in Sarajevo.`)
 
-useSeoMeta({
-  title: `Resume · ${site.name}`,
-  ogTitle: `Resume · ${site.name}`,
-  description: `Resume of ${site.name}, software developer in Sarajevo.`,
-  ogDescription: `Resume of ${site.name}, software developer in Sarajevo.`,
-})
-
-const start = new Date(2017, 8)
-const now = new Date()
-const years = now.getFullYear() - start.getFullYear() - (now.getMonth() < start.getMonth() ? 1 : 0)
+const years = yearsOfExperience()
 
 const contacts = [
   { label: "Sarajevo, Bosnia and Herzegovina" },
-  { label: "hello@njegos.dev", href: "mailto:hello@njegos.dev" },
+  { label: site.email, href: `mailto:${site.email}` },
 ]
 
 const jobs = [
@@ -92,7 +84,7 @@ function print() {
   <article class="resume">
     <header class="header">
       <div class="title-row">
-        <h1 class="name">Njegoš Vujović</h1>
+        <h1 class="name">{{ site.name }}</h1>
         <button type="button" class="print" @click="print">Print</button>
       </div>
       <p class="role">Software Developer</p>

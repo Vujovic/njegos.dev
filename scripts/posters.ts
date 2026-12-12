@@ -9,7 +9,7 @@ import { readAllSketches } from "./sketches.ts"
 
 const outDir = join(import.meta.dirname, "../public/posters")
 
-const server = await createServer({ logLevel: "error", devtools: false, server: { port: 0 } })
+const server = await createServer({ logLevel: "error", server: { port: 0 } })
 await server.listen()
 
 const browser = await chromium.launch(

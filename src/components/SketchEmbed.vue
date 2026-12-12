@@ -3,13 +3,11 @@ import type { ContextType, ParamSchema, SketchManager } from "@canvascraft/core"
 import { Sketch } from "@canvascraft/vue"
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from "vue"
 
-import { allSketches, loadSketch, type GallerySketch } from "../gallery"
+import { loadSketch, type GallerySketch } from "../gallery"
 
 const props = defineProps<{ name: string }>()
 
-const poster = computed(() =>
-  allSketches.includes(props.name) ? `/posters/${props.name}.webp` : undefined,
-)
+const poster = computed(() => `/posters/${props.name}.webp`)
 
 const definition = shallowRef<GallerySketch>()
 
@@ -57,7 +55,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
 <template>
   <div ref="root" class="sketch-embed">
-    <img v-if="poster" :src="poster" alt="" class="poster" />
+    <img :src="poster" alt="" class="poster" />
     <ClientOnly>
       <div v-if="embedded" class="live" :class="{ ready: manager }">
         <Sketch :sketch="embedded" @ready="onReady" />

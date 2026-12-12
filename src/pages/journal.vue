@@ -4,16 +4,18 @@ import { computed } from "vue"
 import { useRoute } from "vue-router"
 
 import { allPosts, formatDate } from "../journal"
+import { usePageMeta } from "../meta"
 import { site } from "../site"
 
 const route = useRoute()
 const post = computed(() => allPosts.find((entry) => entry.path === route.path))
 
+usePageMeta(
+  () => (post.value ? `${post.value.title} · ${site.name}` : site.name),
+  () => post.value?.description,
+)
+
 useSeoMeta({
-  title: () => (post.value ? `${post.value.title} · ${site.name}` : site.name),
-  ogTitle: () => (post.value ? `${post.value.title} · ${site.name}` : site.name),
-  description: () => post.value?.description,
-  ogDescription: () => post.value?.description,
   ogType: () => (post.value ? "article" : "website"),
   articlePublishedTime: () => post.value?.date.toISOString(),
   articleTag: () => post.value?.tags,
@@ -47,23 +49,6 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.back {
-  display: inline-block;
-  margin-bottom: var(--space-8);
-  padding: var(--space-1) var(--space-2);
-  font-size: 0.875rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  transition:
-    color 0.3s,
-    border-color 0.3s;
-}
-
-.back:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
 .header {
   margin-bottom: var(--space-8);
   padding-bottom: var(--space-6);

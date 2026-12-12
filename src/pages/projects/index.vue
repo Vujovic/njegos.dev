@@ -1,15 +1,12 @@
 <script setup lang="ts">
-import { useSeoMeta } from "@unhead/vue"
-
+import { usePageMeta } from "../../meta"
 import { projects } from "../../projects"
 import { site } from "../../site"
 
-useSeoMeta({
-  title: `Projects · ${site.name}`,
-  ogTitle: `Projects · ${site.name}`,
-  description: "Open source projects by Njegoš Vujović, starting with canvascraft.",
-  ogDescription: "Open source projects by Njegoš Vujović, starting with canvascraft.",
-})
+usePageMeta(
+  `Projects · ${site.name}`,
+  `Open source projects by ${site.name}, starting with canvascraft.`,
+)
 </script>
 
 <template>

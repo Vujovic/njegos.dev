@@ -3,31 +3,19 @@ import { basename, join } from "node:path"
 
 import matter from "gray-matter"
 
-export interface PostData {
-  slug: string
-  title: string
-  date: Date
-  description: string
-  tags: string[]
-  draft: boolean
-}
+import { toPost, type Frontmatter, type Post } from "../src/post.ts"
 
 const journalDir = join(import.meta.dirname, "../src/pages/journal")
 
-export function readPosts(): PostData[] {
+export function readPosts(): Post[] {
   return readdirSync(journalDir)
     .filter((file) => file.endsWith(".md"))
-    .map((file) => {
-      const { data } = matter(readFileSync(join(journalDir, file), "utf8"))
-      return {
-        slug: basename(file, ".md"),
-        title: data.title,
-        date: new Date(data.date),
-        description: data.description,
-        tags: data.tags ?? [],
-        draft: data.draft ?? false,
-      }
-    })
+    .map((file) =>
+      toPost(
+        basename(file, ".md"),
+        matter(readFileSync(join(journalDir, file), "utf8")).data as Frontmatter,
+      ),
+    )
     .filter((post) => !post.draft)
     .toSorted((a, b) => b.date.getTime() - a.date.getTime())
 }

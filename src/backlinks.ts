@@ -1,3 +1,4 @@
+import { embeddedSketches } from "./embeds"
 import { posts } from "./journal"
 
 const sources = import.meta.glob<string>("./pages/journal/*.md", {
@@ -7,6 +8,7 @@ const sources = import.meta.glob<string>("./pages/journal/*.md", {
 })
 
 export function postsUsing(sketch: string) {
-  const embed = new RegExp(`<SketchEmbed\\s+name="${sketch}"`)
-  return posts.filter((post) => embed.test(sources[`./pages/journal/${post.slug}.md`] ?? ""))
+  return posts.filter((post) =>
+    embeddedSketches(sources[`./pages/journal/${post.slug}.md`] ?? "").includes(sketch),
+  )
 }
