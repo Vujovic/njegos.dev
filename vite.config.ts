@@ -10,6 +10,7 @@ import { writeFeeds } from "./scripts/feeds.ts"
 import { readTags } from "./scripts/posts.ts"
 import { readGallerySketches } from "./scripts/sketches.ts"
 import { embeddedSketches } from "./src/embeds.ts"
+import { readHeadings, slugify } from "./src/headings.ts"
 
 let pages: string[] = []
 
@@ -20,16 +21,26 @@ export default defineConfig({
     Markdown({
       wrapperClasses: "prose",
       frontmatterPreprocess(frontmatter, options, id, defaults) {
+        const source = readFileSync(id, "utf8")
         const gallery = readGallerySketches()
-        const sketch = embeddedSketches(readFileSync(id, "utf8")).find((name) =>
-          gallery.includes(name),
-        )
+        const sketch = embeddedSketches(source).find((name) => gallery.includes(name))
         return {
           head: defaults(frontmatter, options),
-          frontmatter: sketch ? { ...frontmatter, sketch } : frontmatter,
+          frontmatter: {
+            ...frontmatter,
+            ...(sketch && { sketch }),
+            headings: readHeadings(source),
+          },
         }
       },
       markdownSetup(md) {
+        md.renderer.rules.heading_open = (tokens, idx, options, env, self) => {
+          const id = slugify(tokens[idx + 1]?.content ?? "")
+          tokens[idx]?.attrSet("id", id)
+          return `${self.renderToken(tokens, idx, options, env)}<a href="#${id}">`
+        }
+        md.renderer.rules.heading_close = (tokens, idx, options, env, self) =>
+          `</a>${self.renderToken(tokens, idx, options, env)}`
         md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
           const token = tokens[idx]
           if (token?.attrGet("href")?.startsWith("http")) {

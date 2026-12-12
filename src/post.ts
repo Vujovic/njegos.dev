@@ -1,3 +1,5 @@
+import type { Heading } from "./headings.ts"
+
 export interface Frontmatter {
   title: string
   date: string | Date
@@ -5,6 +7,7 @@ export interface Frontmatter {
   tags?: string[]
   draft?: boolean
   sketch?: string
+  headings?: Heading[]
 }
 
 export interface Post {
@@ -16,6 +19,7 @@ export interface Post {
   tags: string[]
   draft: boolean
   sketch?: string
+  headings: Heading[]
 }
 
 export function toPost(slug: string, frontmatter: Frontmatter): Post {
@@ -28,5 +32,6 @@ export function toPost(slug: string, frontmatter: Frontmatter): Post {
     tags: frontmatter.tags ?? [],
     draft: frontmatter.draft ?? false,
     sketch: frontmatter.sketch,
+    headings: frontmatter.headings ?? [],
   }
 }
