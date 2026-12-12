@@ -157,6 +157,52 @@ Alright, no groups for blended shapes then. A shape with a blend mode now carrie
 
 Clips inside of clips still need to work, so each **`clipPath`** points to the one it sits in and the browser combines them. Before the fix, 2.25% of the pixels were wrong, and after it, none were (or at least <0.02%). How I counted them comes later in this tale.
 
-## Obstacle 4 - Everyone gets the same shadow
+## Obstacle 4 - Shadow math
 
-_Coming soon_
+The next big obstacle were shadows. SVG has shadows, but they work very differently from canvas shadows (**`shadowBlur`**, **`shadowColor`**, **`shadowOffsetX`**...). Closes to this an SVG has is a **`<filter>`**, basically a recipe of steps like blur this, move it a bit, color it and put the shape back on top. Every shape with a shadow points to one of those recipes.
+
+But a hundred circles that all have the same shadow shouldn't end up with a hundred identical recipes in the file. So I reused them.
+
+```ts
+// Simplified for the post
+const filters = new Map()
+
+function filterFor(shadow) {
+  // the whole recipe as SVG text: blur, move, color, put the shape back
+  const recipe = shadowRecipe(shadow)
+
+  // seen this exact recipe before? point to that one
+  if (filters.has(recipe)) return filters.get(recipe)
+
+  // otherwise give it a new id and remember it
+  const id = `filter-${filters.size + 1}`
+  filters.set(recipe, id)
+  return id
+}
+```
+
+```html
+<path filter="url(#filter-1)" d="…" />
+<path filter="url(#filter-1)" d="…" />
+<path filter="url(#filter-2)" d="…" />
+```
+
+The first surprise was that canvas shadows ignore the transform. If you **`scale(2)`** before drawing, the shape gets twice as big, but it's **`shadowOffsetX`** and **`shadowBlur`** stay exactly the same. They're always measured in real canvas pixels. My recorder works in sketch units though, so, for example, in an A4 sketch that's millimetres. A shadow offset of 10 isn't 10mm, it's 10px on the canvas (_meaning real canvas pixels, on a retina screen a **`shadowOffsetX = 10`** is only 5 CSS pixels_), so the recorder has to know how many pixels make up a unit to convert it back.
+
+The second surprise was that canvas and SVG don't agree on what blur means. Canvas **`shadowBlur`** is twice the value SVG wants for its blur so a **`shadowBlur`** of 20 becomes 10 in the SVG:
+
+```ts
+const blur = shadowBlur / 2 / pixelsPerUnit
+const dx = shadowOffsetX / pixelsPerUnit
+const dy = shadowOffsetY / pixelsPerUnit
+```
+
+Then there's the other way to get a shadow on canvas, the CSS-style:
+
+```ts
+filter = "drop-shadow(4px 4px 10px black)"
+```
+
+Naturally, I halved its blur too. It looked right, and I almost shipped it. But after some investigation I found out that **`drop-shadow()`** doesn't follow the canvas rule. Its blur is already the SVG value, so halving it made every drop shadow a little to sharp. The difference was 0.04% of the pixels, far too small to spot by eye (mine at least).
+
+So how did I catch it? That's where the pixel counting comes in.
