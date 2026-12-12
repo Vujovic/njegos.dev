@@ -122,7 +122,13 @@ function print() {
       <ul class="entries">
         <li>
           <h3 class="entry-title">
-            <a href="https://canvascraft.njegos.dev" class="entry-link">canvascraft</a>
+            <a
+              href="https://canvascraft.njegos.dev"
+              class="entry-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              >canvascraft</a
+            >
           </h3>
           <p class="entry-meta">{{ packages.join(" · ") }}</p>
           <p class="text">
@@ -156,7 +162,9 @@ function print() {
         <template v-for="link in links" :key="link.label">
           <dt class="pair-label">{{ link.label }}</dt>
           <dd class="text">
-            <a :href="link.href" class="contact-link">{{ link.value }}</a>
+            <a :href="link.href" class="contact-link" target="_blank" rel="noopener noreferrer">{{
+              link.value
+            }}</a>
           </dd>
         </template>
       </dl>
