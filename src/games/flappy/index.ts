@@ -52,7 +52,9 @@ const NEXT_TRAM = [15, 25] as const
 const CLOUDS_TOP = 32
 const MOON_LEFT = 12
 const MOON_TOP = 10
-const SCORE_RIGHT = 42
+const SCORE_WIDTH = 20
+const SOUND_BUTTON_SPACE = 48
+const SCORE_MIDDLE = 23
 
 const FLAP_VOLUME = 0.5
 const COO_VOLUME = 0.8
@@ -141,6 +143,9 @@ export default defineSketch({
     let worldWidth = 0
     let ground = TARGET_HEIGHT - GROUND_HEIGHT
     let birdX = 0
+    let safeTop = 0
+    let safeRight = 0
+    let safeLeft = 0
     let birdY = 0
     let speed = 0
     let sinceFlap = 0
@@ -156,6 +161,17 @@ export default defineSketch({
     let obstacles: Obstacle[] = []
     let score = 0
     let best = loadBest()
+
+    const safeSpace = (side: string) => {
+      const space = getComputedStyle(canvas).getPropertyValue(`--safe-${side}`)
+      return Math.ceil((parseFloat(space) || 0) / pixel)
+    }
+
+    const updateSafeSpace = () => {
+      safeTop = safeSpace("top")
+      safeRight = safeSpace("right")
+      safeLeft = safeSpace("left")
+    }
 
     const restingY = () => Math.round(ground * 0.45)
 
@@ -210,7 +226,7 @@ export default defineSketch({
 
       const start = Math.ceil(distance)
       const edge = start + worldWidth
-      const highest = OBSTACLE_MARGIN
+      const highest = OBSTACLE_MARGIN + safeTop
       const lowest = ground - GAP_HEIGHT - OBSTACLE_MARGIN
       let last = obstacles.at(-1)
       while (!last || last.x + OBSTACLE_SPACING <= edge) {
@@ -347,6 +363,7 @@ export default defineSketch({
         clock += dt
         drift += (RIVER_DRIFT + audio.level * RIVER_RUSH) * dt
         update(dt)
+        if (state === "ready") updateSafeSpace()
 
         const shake = calm ? 0 : Math.max(0, 1 - sinceHit / SHAKE_TIME) * SHAKE_SIZE
         const shakeX = Math.round(Math.sin(sinceHit * 90) * shake)
@@ -409,8 +426,8 @@ export default defineSketch({
         }
 
         context.imageSmoothingEnabled = false
-        drawSprite(moon, MOON_LEFT, MOON_TOP)
-        drawLayer(clouds, CLOUDS_TOP, distance * CLOUD_PACE)
+        drawSprite(moon, MOON_LEFT + safeLeft, MOON_TOP + safeTop)
+        drawLayer(clouds, CLOUDS_TOP + safeTop, distance * CLOUD_PACE)
         drawLayer(hill, ground - hill.height, distance * HILL_PACE)
         drawLayer(houses, ground - houses.height, distance * HOUSE_PACE)
         if (!calm && audio.level > 0) {
@@ -458,9 +475,11 @@ export default defineSketch({
           drawTitle(END_TEXT, 0, calm ? 0 : (POP_SIZES[popFrame] ?? 0))
         }
 
-        const scoreX = worldWidth - SCORE_RIGHT
-        if (best > 0) drawText(`HI ${String(best).padStart(5, "0")}`, scoreX - 36, 7, COLORS.muted)
-        drawText(String(score).padStart(5, "0"), scoreX, 7, COLORS.line)
+        const scoreY = safeTop + Math.round(SCORE_MIDDLE / pixel - 2.5)
+        const scoreX = worldWidth - safeRight - Math.ceil(SOUND_BUTTON_SPACE / pixel) - SCORE_WIDTH
+        if (best > 0)
+          drawText(`HI ${String(best).padStart(5, "0")}`, scoreX - 36, scoreY, COLORS.muted)
+        drawText(String(score).padStart(5, "0"), scoreX, scoreY, COLORS.line)
 
         if (!calm && sinceHit < FLASH_TIME) {
           block(0, 0, worldWidth, ground + GROUND_HEIGHT + 1, FLASH_COLOR)

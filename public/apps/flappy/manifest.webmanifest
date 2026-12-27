@@ -1,0 +1,22 @@
+{
+  "id": "/games/flappy",
+  "name": "Flappy Pigeon",
+  "short_name": "Flappy Pigeon",
+  "description": "Tap to fly over Sarajevo old town. Mind the cable cars.",
+  "start_url": "/games/flappy",
+  "scope": "/games/flappy",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121518",
+  "theme_color": "#121518",
+  "icons": [
+    { "src": "/apps/flappy/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/apps/flappy/icon-540.png", "sizes": "540x540", "type": "image/png" },
+    {
+      "src": "/apps/flappy/icon-540.png",
+      "sizes": "540x540",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

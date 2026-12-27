@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ContextType, ParamSchema, SketchManager } from "@canvascraft/core"
 import { Sketch } from "@canvascraft/vue"
-import { useSeoMeta } from "@unhead/vue"
+import { useHead, useSeoMeta } from "@unhead/vue"
 import { onBeforeUnmount, onMounted, ref, shallowRef } from "vue"
 import { useRoute } from "vue-router"
 
@@ -16,11 +16,29 @@ const game = games.find((entry) => entry.slug === route.params.name)
 const sketch = shallowRef<SketchModule>()
 const manager = shallowRef<SketchManager<ContextType, ParamSchema>>()
 const soundOn = ref(false)
+const installed = ref(false)
 let music: Blob | undefined
 
 usePageMeta(game ? `${game.name} · ${site.name}` : site.name, game?.description)
 
 if (game) {
+  const files = `/apps/${game.slug}`
+  useHead({
+    link: [
+      { rel: "manifest", href: `${files}/manifest.webmanifest` },
+      { rel: "apple-touch-icon", href: `${files}/icon-180.png` },
+    ],
+    meta: [
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: game.name },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      {
+        name: "viewport",
+        content: () =>
+          `width=device-width, initial-scale=1.0${installed.value ? ", viewport-fit=cover" : ""}`,
+      },
+    ],
+  })
   useSeoMeta({
     ogImage: {
       url: `${site.url}/posters/${game.slug}.png`,
@@ -45,6 +63,7 @@ const onVisibilityChange = () => {
 }
 
 onMounted(async () => {
+  installed.value = window.matchMedia("(display-mode: standalone)").matches
   document.addEventListener("visibilitychange", onVisibilityChange)
   if (game) sketch.value = await loadSketch(game.slug)
 })
@@ -108,8 +127,8 @@ onBeforeUnmount(() => {
 
 .sound {
   position: absolute;
-  top: 0.25rem;
-  right: 0.25rem;
+  top: calc(0.25rem + var(--safe-top, 0px));
+  right: calc(0.25rem + var(--safe-right, 0px));
   padding: 0.5rem;
   border: 0;
   color: #9ca8b4;
@@ -139,6 +158,30 @@ onBeforeUnmount(() => {
     width: 100%;
     height: auto;
     max-height: calc(100svh - var(--space-8));
+  }
+}
+
+@media (display-mode: standalone) {
+  :global(html) {
+    overscroll-behavior: none;
+    background: #121518;
+  }
+
+  .stage {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    background: #121518;
   }
 }
 </style>
