@@ -159,7 +159,7 @@ Clips inside of clips still need to work, so each **`clipPath`** points to the o
 
 ## Obstacle 4 - Shadow math
 
-The next big obstacle were shadows. SVG has shadows, but they work very differently from canvas shadows (**`shadowBlur`**, **`shadowColor`**, **`shadowOffsetX`**...). Closest to this an SVG has is a **`<filter>`**, basically a recipe of steps like blur this, move it a bit, color it and put the shape back on top. Every shape with a shadow points to one of those recipes.
+The next big obstacle was shadows. SVG has shadows, but they work very differently from canvas shadows (**`shadowBlur`**, **`shadowColor`**, **`shadowOffsetX`**...). Closest to this an SVG has is a **`<filter>`**, basically a recipe of steps like blur this, move it a bit, color it and put the shape back on top. Every shape with a shadow points to one of those recipes.
 
 But a hundred circles that all have the same shadow shouldn't end up with a hundred identical recipes in the file. So I reused them.
 
@@ -187,7 +187,7 @@ function filterFor(shadow) {
 <path filter="url(#filter-2)" d="…" />
 ```
 
-The first surprise was that canvas shadows ignore the transform. If you **`scale(2)`** before drawing, the shape gets twice as big, but it's **`shadowOffsetX`** and **`shadowBlur`** stay exactly the same. They're always measured in real canvas pixels. My recorder works in sketch units though, so, for example, in an A4 sketch that's millimetres. A shadow offset of 10 isn't 10mm, it's 10px on the canvas (_meaning real canvas pixels, on a retina screen a **`shadowOffsetX = 10`** is only 5 CSS pixels_), so the recorder has to know how many pixels make up a unit to convert it back.
+The first surprise was that canvas shadows ignore the transform. If you **`scale(2)`** before drawing, the shape gets twice as big, but its **`shadowOffsetX`** and **`shadowBlur`** stay exactly the same. They're always measured in real canvas pixels. My recorder works in sketch units though, so, for example, in an A4 sketch that's millimetres. A shadow offset of 10 isn't 10mm, it's 10px on the canvas (_meaning real canvas pixels, on a retina screen a **`shadowOffsetX = 10`** is only 5 CSS pixels_), so the recorder has to know how many pixels make up a unit to convert it back.
 
 The second surprise was that canvas and SVG don't agree on what blur means. Canvas **`shadowBlur`** is twice the value SVG wants for its blur so a **`shadowBlur`** of 20 becomes 10 in the SVG:
 
@@ -203,7 +203,7 @@ Then there's the other way to get a shadow on canvas, the CSS-style:
 filter = "drop-shadow(4px 4px 10px black)"
 ```
 
-Naturally, I halved its blur too. It looked right, and I almost shipped it. But after some investigation I found out that **`drop-shadow()`** doesn't follow the canvas rule. Its blur is already the SVG value, so halving it made every drop shadow a little to sharp. The difference was 0.04% of the pixels, far too small to spot by eye (mine at least).
+Naturally, I halved its blur too. It looked right, and I almost shipped it. But after some investigation I found out that **`drop-shadow()`** doesn't follow the canvas rule. Its blur is already the SVG value, so halving it made every drop shadow a little too sharp. The difference was 0.04% of the pixels, far too small to spot by eye (mine at least).
 
 So how did I catch it? That's where the pixel counting comes in.
 
@@ -237,7 +237,7 @@ function wrongPixels(canvasPixels, svgPixels) {
 
 A test fails when more than 0.5% of the pixels are wrong. The one with text gets 1%, because text edges differ the most, and filters and blend modes only get 0.02%. Most scenes came out at exactly 0 (yay).
 
-Sometimes a test doesn't check what you think it does, so I broke each feature on purpose and made sure the tests went red. This is where I got the 2.25% back in Obstacle 3, and the shadows blur at 0.04%, small enough for my eyes, but not for the test.
+Sometimes a test doesn't check what you think it does, so I broke each feature on purpose and made sure the tests went red. This is where I got the 2.25% back in Obstacle 3, and the shadow blur at 0.04%, small enough for my eyes, but not for the test.
 
 ## Smaller surprises
 
