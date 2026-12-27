@@ -26,12 +26,11 @@ if (game) {
   useHead({
     link: [
       { rel: "manifest", href: `${files}/manifest.webmanifest` },
-      { rel: "apple-touch-icon", href: `${files}/icon-180.png` },
+      { rel: "apple-touch-icon", sizes: "180x180", href: `${files}/icon-180.png` },
     ],
     meta: [
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: game.name },
-      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       {
         name: "viewport",
         content: () =>
@@ -78,6 +77,7 @@ onBeforeUnmount(() => {
   <RouterLink to="/projects" class="back">← Projects</RouterLink>
   <template v-if="game">
     <h1 class="title">{{ game.name }}</h1>
+    <div class="status-strip" aria-hidden="true" />
     <div class="stage">
       <ClientOnly>
         <Sketch v-if="sketch" :sketch="sketch.default" @ready="manager = $event">
@@ -125,6 +125,10 @@ onBeforeUnmount(() => {
   -webkit-tap-highlight-color: transparent;
 }
 
+.status-strip {
+  display: none;
+}
+
 .sound {
   position: absolute;
   top: calc(0.25rem + var(--safe-top, 0px));
@@ -165,6 +169,18 @@ onBeforeUnmount(() => {
   :global(html) {
     overscroll-behavior: none;
     background: #121518;
+  }
+
+  .status-strip {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 12px;
+    background: #121518;
+    pointer-events: none;
   }
 
   .stage {
