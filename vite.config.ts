@@ -10,6 +10,7 @@ import { writeFeeds } from "./scripts/feeds.ts"
 import { readTags } from "./scripts/posts.ts"
 import { readGallerySketches } from "./scripts/sketches.ts"
 import { embeddedSketches } from "./src/embeds.ts"
+import { games } from "./src/games/index.ts"
 import { readHeadings, slugify } from "./src/headings.ts"
 
 let pages: string[] = []
@@ -66,13 +67,14 @@ export default defineConfig({
   server: { port: 3000 },
   ssgOptions: {
     includedRoutes: (paths) => {
-      const staticPaths = paths.filter((path) => !path.includes(":"))
+      const staticPaths = paths.filter((path) => !path.includes(":") && path !== "/games")
       pages = staticPaths.filter((path) => !/^\/(journal|tags)(\/|$)/.test(path))
       return [
         ...staticPaths,
         "/404",
         ...readTags().map((tag) => `/tags/${tag}`),
         ...readGallerySketches().map((name) => `/sketches/${name}`),
+        ...games.map((game) => `/games/${game.slug}`),
       ]
     },
     onFinished: () => writeFeeds(pages),

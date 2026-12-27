@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { games } from "../../games"
 import { usePageMeta } from "../../meta"
 import { projects, type Project } from "../../projects"
 import { site } from "../../site"
@@ -32,12 +33,32 @@ function themeStyle(project: Project) {
       </RouterLink>
     </li>
   </ul>
+  <section class="games">
+    <h2 class="games-title">Mini games</h2>
+    <ul class="projects">
+      <li v-for="game in games" :key="game.slug">
+        <RouterLink :to="`/games/${game.slug}`" class="project">
+          <h3 class="name">{{ game.name }}</h3>
+          <p class="description">{{ game.description }}</p>
+        </RouterLink>
+      </li>
+    </ul>
+  </section>
 </template>
 
 <style scoped>
 .title {
   font-size: 1.5rem;
   margin-bottom: var(--space-8);
+}
+
+.games {
+  margin-top: var(--space-12);
+}
+
+.games-title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-6);
 }
 
 .projects {

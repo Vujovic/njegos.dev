@@ -47,6 +47,13 @@ declare module 'vue-router/auto-routes' {
       { path: ParamValue<false> },
       | never
     >,
+    '/games/[name]': RouteRecordInfo<
+      '/games/[name]',
+      '/games/:name',
+      { name: ParamValue<true> },
+      { name: ParamValue<false> },
+      | never
+    >,
     '/journal': RouteRecordInfo<
       '/journal',
       '/journal',
@@ -139,6 +146,14 @@ declare module 'vue-router/auto-routes' {
         | never
       pathParamNames:
         | 'path'
+    }
+    'src/pages/games/[name].vue': {
+      routes:
+        | '/games/[name]'
+      views:
+        | never
+      pathParamNames:
+        | 'name'
     }
     'src/pages/journal.vue': {
       routes:

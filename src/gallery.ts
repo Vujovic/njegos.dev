@@ -8,10 +8,16 @@ export interface SketchModule {
 }
 
 const modules = import.meta.glob<SketchModule>("./sketches/**/*.ts")
+const games = import.meta.glob<SketchModule>("./games/*/index.ts")
 
 const nameOf = (file: string) => file.slice(file.lastIndexOf("/") + 1, -".ts".length)
 
-const loaders = new Map(Object.entries(modules).map(([file, load]) => [nameOf(file), load]))
+const folderOf = (file: string) => file.split("/").at(-2) ?? ""
+
+const loaders = new Map([
+  ...Object.entries(modules).map(([file, load]) => [nameOf(file), load] as const),
+  ...Object.entries(games).map(([file, load]) => [folderOf(file), load] as const),
+])
 
 export const sketches = Object.keys(modules)
   .filter((file) => file.startsWith("./sketches/gallery/"))

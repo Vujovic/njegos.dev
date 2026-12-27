@@ -13,7 +13,7 @@ import { site } from "../site"
 const navItems = [
   { label: "Journal", to: "/", prefixes: ["/journal/", "/tags/"] },
   { label: "Sketches", to: "/sketches", prefixes: ["/sketches/"] },
-  { label: "Projects", to: "/projects", prefixes: ["/projects/"] },
+  { label: "Projects", to: "/projects", prefixes: ["/projects/", "/games/"] },
   { label: "Resume", to: "/resume" },
 ]
 

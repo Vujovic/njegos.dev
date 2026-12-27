@@ -29,7 +29,7 @@ useSeoMeta({
 <template>
   <div class="shell">
     <Sidebar />
-    <main class="content" :class="{ wide: route.path.startsWith('/sketches/') }">
+    <main class="content" :class="{ wide: /^\/(sketches|games)\//.test(route.path) }">
       <RouterView />
     </main>
   </div>
