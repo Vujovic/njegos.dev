@@ -1,7 +1,7 @@
 import { writeFileSync } from "node:fs"
 import { join } from "node:path"
 
-import { site } from "../src/site.ts"
+import { site } from "../src/site/site.ts"
 import { readPosts, readTags } from "./posts.ts"
 
 const outDir = join(import.meta.dirname, "../dist")

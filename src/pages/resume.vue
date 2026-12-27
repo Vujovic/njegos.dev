@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { usePageMeta } from "../meta"
-import { site, yearsOfExperience } from "../site"
+import { usePageMeta } from "../site/meta"
+import { site, yearsOfExperience } from "../site/site"
 
 usePageMeta(`Resume · ${site.name}`, `Resume of ${site.name}, software developer in Sarajevo.`)
 

@@ -3,7 +3,7 @@ import type { ContextType, ParamSchema, SketchManager } from "@canvascraft/core"
 import { Sketch } from "@canvascraft/vue"
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef } from "vue"
 
-import { loadSketch, type GallerySketch } from "../gallery"
+import { loadSketch, type GallerySketch } from "../sketches"
 
 const props = defineProps<{ name: string }>()
 

@@ -5,11 +5,11 @@ import { useHead, useSeoMeta } from "@unhead/vue"
 import { onBeforeUnmount, onMounted, ref, shallowRef } from "vue"
 import { useRoute } from "vue-router"
 
-import { loadSketch, type SketchModule } from "../../gallery"
+import { loadSketch, type SketchModule } from "../../sketches"
 import { games } from "../../games"
 import { setSoundOn } from "../../games/sound"
-import { usePageMeta } from "../../meta"
-import { site } from "../../site"
+import { usePageMeta } from "../../site/meta"
+import { site } from "../../site/site"
 
 const route = useRoute("/games/[name]")
 const game = games.find((entry) => entry.slug === route.params.name)

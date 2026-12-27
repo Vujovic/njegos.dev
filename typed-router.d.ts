@@ -54,27 +54,12 @@ declare module 'vue-router/auto-routes' {
       { name: ParamValue<false> },
       | never
     >,
-    '/journal': RouteRecordInfo<
-      '/journal',
-      '/journal',
-      Record<never, never>,
-      Record<never, never>,
-      | '/journal/one-drawing-two-files'
-    >,
     '/journal/one-drawing-two-files': RouteRecordInfo<
       '/journal/one-drawing-two-files',
       '/journal/one-drawing-two-files',
       Record<never, never>,
       Record<never, never>,
       | never
-    >,
-    '/projects': RouteRecordInfo<
-      '/projects',
-      '/projects',
-      Record<never, never>,
-      Record<never, never>,
-      | '/projects/'
-      | '/projects/canvascraft'
     >,
     '/projects/': RouteRecordInfo<
       '/projects/',
@@ -155,9 +140,8 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | 'name'
     }
-    'src/pages/journal.vue': {
+    'src/pages/journal/_parent.vue': {
       routes:
-        | '/journal'
         | '/journal/one-drawing-two-files'
       views:
         | 'default'
@@ -172,9 +156,8 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/projects.vue': {
+    'src/pages/projects/_parent.vue': {
       routes:
-        | '/projects'
         | '/projects/'
         | '/projects/canvascraft'
       views:

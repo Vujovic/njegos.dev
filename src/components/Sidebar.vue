@@ -8,7 +8,7 @@ import linkedinIcon from "../assets/icons/linkedin.svg?raw"
 import mailIcon from "../assets/icons/mail.svg?raw"
 import mapPinIcon from "../assets/icons/map-pin.svg?raw"
 import npmIcon from "../assets/icons/npm.svg?raw"
-import { site } from "../site"
+import { site } from "../site/site"
 
 const navItems = [
   { label: "Journal", to: "/", prefixes: ["/journal/", "/tags/"] },

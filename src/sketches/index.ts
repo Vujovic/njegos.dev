@@ -8,21 +8,21 @@ export interface SketchModule {
   createMusic?: () => Blob
 }
 
-const modules = import.meta.glob<SketchModule>("./sketches/**/*.ts")
-const games = import.meta.glob<SketchModule>("./games/*/index.ts")
+const gallery = import.meta.glob<SketchModule>("./gallery/*/index.ts")
+const embeds = import.meta.glob<SketchModule>("./embeds/*.ts")
+const games = import.meta.glob<SketchModule>("../games/*/index.ts")
 
 const nameOf = (file: string) => file.slice(file.lastIndexOf("/") + 1, -".ts".length)
 
 const folderOf = (file: string) => file.split("/").at(-2) ?? ""
 
 const loaders = new Map([
-  ...Object.entries(modules).map(([file, load]) => [nameOf(file), load] as const),
+  ...Object.entries(gallery).map(([file, load]) => [folderOf(file), load] as const),
+  ...Object.entries(embeds).map(([file, load]) => [nameOf(file), load] as const),
   ...Object.entries(games).map(([file, load]) => [folderOf(file), load] as const),
 ])
 
-export const sketches = Object.keys(modules)
-  .filter((file) => file.startsWith("./sketches/gallery/"))
-  .map(nameOf)
+export const sketches = Object.keys(gallery).map(folderOf)
 
 export function loadSketch(name: string) {
   return loaders.get(name)?.()

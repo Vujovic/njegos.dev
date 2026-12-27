@@ -1,6 +1,6 @@
 import { toPost, type Frontmatter } from "./post"
 
-const modules = import.meta.glob<Frontmatter>("./pages/journal/*.md", { eager: true })
+const modules = import.meta.glob<Frontmatter>("../pages/journal/*.md", { eager: true })
 
 export const allPosts = Object.entries(modules)
   .map(([file, frontmatter]) =>

@@ -3,9 +3,9 @@ import { useSeoMeta } from "@unhead/vue"
 import { computed, onMounted, onUnmounted, ref, watch } from "vue"
 import { useRoute } from "vue-router"
 
-import { allPosts, formatDate } from "../journal"
-import { usePageMeta } from "../meta"
-import { site } from "../site"
+import { allPosts, formatDate } from "../../journal/journal"
+import { usePageMeta } from "../../site/meta"
+import { site } from "../../site/site"
 
 const route = useRoute()
 const post = computed(() => allPosts.find((entry) => entry.path === route.path))

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import PostList from "../components/PostList.vue"
-import { posts } from "../journal"
-import { usePageMeta } from "../meta"
-import { site } from "../site"
+import { posts } from "../journal/journal"
+import { usePageMeta } from "../site/meta"
+import { site } from "../site/site"
 
 usePageMeta(site.name, site.journalDescription)
 </script>

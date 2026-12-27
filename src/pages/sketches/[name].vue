@@ -4,11 +4,11 @@ import { useSeoMeta } from "@unhead/vue"
 import { onMounted, shallowRef } from "vue"
 import { useRoute } from "vue-router"
 
-import { postsUsing } from "../../backlinks"
+import { postsUsing } from "../../journal/backlinks"
 import PostList from "../../components/PostList.vue"
-import { loadSketch, sketches, type SketchModule } from "../../gallery"
-import { usePageMeta } from "../../meta"
-import { site } from "../../site"
+import { loadSketch, sketches, type SketchModule } from "../../sketches"
+import { usePageMeta } from "../../site/meta"
+import { site } from "../../site/site"
 
 const route = useRoute("/sketches/[name]")
 const name = route.params.name

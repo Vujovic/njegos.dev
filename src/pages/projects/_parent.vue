@@ -2,9 +2,9 @@
 import { computed } from "vue"
 import { useRoute } from "vue-router"
 
-import { usePageMeta } from "../meta"
-import { projects } from "../projects"
-import { site } from "../site"
+import { usePageMeta } from "../../site/meta"
+import { projects } from "../../site/projects"
+import { site } from "../../site/site"
 
 const route = useRoute()
 const project = computed(() => projects.find((entry) => route.path === `/projects/${entry.slug}`))

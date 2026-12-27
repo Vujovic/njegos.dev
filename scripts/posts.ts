@@ -3,7 +3,7 @@ import { basename, join } from "node:path"
 
 import matter from "gray-matter"
 
-import { toPost, type Frontmatter, type Post } from "../src/post.ts"
+import { toPost, type Frontmatter, type Post } from "../src/journal/post.ts"
 
 const journalDir = join(import.meta.dirname, "../src/pages/journal")
 

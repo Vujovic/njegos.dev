@@ -3,9 +3,9 @@ import { computed } from "vue"
 import { useRoute } from "vue-router"
 
 import PostList from "../../components/PostList.vue"
-import { posts } from "../../journal"
-import { usePageMeta } from "../../meta"
-import { site } from "../../site"
+import { posts } from "../../journal/journal"
+import { usePageMeta } from "../../site/meta"
+import { site } from "../../site/site"
 
 const route = useRoute("/tags/[tag]")
 const tagged = computed(() => posts.filter((post) => post.tags.includes(route.params.tag)))

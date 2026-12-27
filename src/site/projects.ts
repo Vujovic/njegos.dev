@@ -1,4 +1,4 @@
-import canvascraftIcon from "./assets/icons/canvascraft.svg?raw"
+import canvascraftIcon from "../assets/icons/canvascraft.svg?raw"
 
 export type ProjectTheme = {
   from: string

@@ -9,9 +9,9 @@ import { defineConfig } from "vite"
 import { writeFeeds } from "./scripts/feeds.ts"
 import { readTags } from "./scripts/posts.ts"
 import { readGallerySketches } from "./scripts/sketches.ts"
-import { embeddedSketches } from "./src/embeds.ts"
+import { embeddedSketches } from "./src/journal/embeds.ts"
 import { games } from "./src/games/index.ts"
-import { readHeadings, slugify } from "./src/headings.ts"
+import { readHeadings, slugify } from "./src/journal/headings.ts"
 
 let pages: string[] = []
 

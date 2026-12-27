@@ -3,7 +3,7 @@ import { useHead, useSeoMeta } from "@unhead/vue"
 import { useRoute } from "vue-router"
 
 import Sidebar from "./components/Sidebar.vue"
-import { site } from "./site"
+import { site } from "./site/site"
 
 const route = useRoute()
 const url = () => `${site.url}${route.path}`

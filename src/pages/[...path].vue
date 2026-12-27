@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { usePageMeta } from "../meta"
-import { site } from "../site"
+import { usePageMeta } from "../site/meta"
+import { site } from "../site/site"
 
 usePageMeta(`Page not found · ${site.name}`, "This page doesn't exist.")
 </script>

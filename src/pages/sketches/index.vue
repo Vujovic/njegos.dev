@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import SketchEmbed from "../../components/SketchEmbed.vue"
-import { sketches } from "../../gallery"
-import { usePageMeta } from "../../meta"
-import { site } from "../../site"
+import { sketches } from "../../sketches"
+import { usePageMeta } from "../../site/meta"
+import { site } from "../../site/site"
 
 usePageMeta(
   `Sketches · ${site.name}`,

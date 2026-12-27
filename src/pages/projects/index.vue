@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { games } from "../../games"
-import { usePageMeta } from "../../meta"
-import { projects, type Project } from "../../projects"
-import { site } from "../../site"
+import { usePageMeta } from "../../site/meta"
+import { projects, type Project } from "../../site/projects"
+import { site } from "../../site/site"
 
 usePageMeta(
   `Projects · ${site.name}`,
