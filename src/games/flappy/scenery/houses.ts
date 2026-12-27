@@ -54,9 +54,23 @@ const street: (House | "poplar")[] = [
 const plotWidth = (plot: House | "poplar") =>
   (plot === "poplar" ? poplar[0]!.length : plot.width + plot.overhang * 2) + SPACING
 
+const streetWidth = street.reduce((sum, plot) => sum + plotWidth(plot), 0)
+
 function outline(fill: Fill, x: number, y: number, width: number, height: number) {
   fill(x, y, width, height, COLORS.soft)
   fill(x + 1, y + 1, width - 2, height - 2, COLORS.background)
+}
+
+function windowSpots({ width, lower, upper, overhang }: House, plotX: number) {
+  if (upper === 0) return []
+  const upperWidth = width + overhang * 2
+  const count = Math.max(2, Math.floor((upperWidth - 6) / 10))
+  const gap = (upperWidth - count * 7) / (count + 1)
+  const y = HEIGHT - lower - upper + Math.floor((upper - 10) / 2)
+  return Array.from({ length: count }, (_, index) => ({
+    x: Math.round(plotX + gap + index * (7 + gap)),
+    y,
+  }))
 }
 
 function drawWindow(fill: Fill, x: number, y: number) {
@@ -108,13 +122,7 @@ function drawHouse(fill: Fill, house: House, plotX: number) {
       fill(plotX + step, lowerTop + step, 1, 1, COLORS.soft)
       fill(plotX + upperWidth - 1 - step, lowerTop + step, 1, 1, COLORS.soft)
     }
-
-    const count = Math.max(2, Math.floor((upperWidth - 6) / 10))
-    const gap = (upperWidth - count * 7) / (count + 1)
-    const windowY = upperTop + Math.floor((upper - 10) / 2)
-    for (let index = 0; index < count; index++) {
-      drawWindow(fill, Math.round(plotX + gap + index * (7 + gap)), windowY)
-    }
+    for (const { x: windowX, y } of windowSpots(house, plotX)) drawWindow(fill, windowX, y)
   }
 
   if (chimney) {
@@ -129,9 +137,7 @@ function drawHouse(fill: Fill, house: House, plotX: number) {
 }
 
 export function createHouses() {
-  const width = street.reduce((sum, plot) => sum + plotWidth(plot), 0)
-
-  return paintTile(width, HEIGHT, (fill) => {
+  return paintTile(streetWidth, HEIGHT, (fill) => {
     let x = 0
     for (const plot of street) {
       if (plot === "poplar") {
@@ -143,4 +149,24 @@ export function createHouses() {
       x += plotWidth(plot)
     }
   })
+}
+
+export function createWindowLights(groups: number) {
+  return Array.from({ length: groups }, (_, group) =>
+    paintTile(streetWidth, HEIGHT, (fill) => {
+      let plotX = 0
+      let count = 0
+      for (const plot of street) {
+        const spots = plot === "poplar" ? [] : windowSpots(plot, plotX)
+        for (const { x, y } of spots) {
+          if (count++ % groups !== group) continue
+          for (const left of [x + 1, x + 4]) {
+            fill(left, y + 1, 2, 3, COLORS.moon)
+            fill(left, y + 5, 2, 4, COLORS.moon)
+          }
+        }
+        plotX += plotWidth(plot)
+      }
+    }),
+  )
 }
