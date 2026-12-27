@@ -52,6 +52,7 @@ const NEXT_TRAM = [15, 25] as const
 const CLOUDS_TOP = 32
 const MOON_LEFT = 12
 const MOON_TOP = 10
+const SCORE_RIGHT = 42
 
 const FLAP_VOLUME = 0.5
 const COO_VOLUME = 0.8
@@ -63,6 +64,13 @@ const FLASH_TIME = 0.1
 const FLASH_COLOR = "rgb(255 255 255 / 0.25)"
 const START_TEXT = "TAP TO FLY"
 const END_TEXT = "GAME OVER"
+const TITLE_SIZE = 3
+const TITLE_GAP = 26
+const PULSE_SPEED = 3.5
+const PULSE_STEPS = 5
+const WAVE_SPEED = 5
+const POP_FRAME_TIME = 0.05
+const POP_SIZES = [-2, -1, 0, 1, 1]
 
 const TRAM_COLORS = {
   "#": COLORS.tram,
@@ -378,16 +386,25 @@ export default defineSketch({
           drawSprite(poplar, x, gapTop + GAP_HEIGHT + sunk, poplar.height - sunk)
         }
 
+        const drawGlyph = (
+          character: string,
+          x: number,
+          y: number,
+          color: string,
+          size: number,
+        ) => {
+          glyphs[character]?.forEach((row, rowIndex) => {
+            for (const [column, cell] of [...row].entries()) {
+              if (cell === "#") block(x + column * size, y + rowIndex * size, size, size, color)
+            }
+          })
+        }
+
         const drawText = (text: string, x: number, y: number, color: string, size = 1) => {
           const boxWidth = (text.length * 4 - 1) * size + 4
           block(x - 2, y - 2, boxWidth, 5 * size + 4, COLORS.background)
           for (const [index, character] of [...text].entries()) {
-            glyphs[character]?.forEach((row, rowIndex) => {
-              for (const [column, cell] of [...row].entries()) {
-                if (cell !== "#") continue
-                block(x + (index * 4 + column) * size, y + rowIndex * size, size, size, color)
-              }
-            })
+            drawGlyph(character, x + index * 4 * size, y, color, size)
           }
         }
 
@@ -415,16 +432,33 @@ export default defineSketch({
         const top = Math.round(birdY + bob)
         drawSprite(birdFrame(), birdX, top)
 
-        const drawTitle = (text: string) => {
-          const titleWidth = (text.length * 4 - 1) * 2
-          const x = Math.round((worldWidth - titleWidth) / 2)
-          drawText(text, x, restingY() - 34, COLORS.line, 2)
+        const drawTitle = (text: string, wave: number, grow: number) => {
+          const columns = text.length * 4 - 1
+          const fullSize = Math.min(TITLE_SIZE, Math.floor((worldWidth - 4) / columns))
+          const size = Math.max(1, fullSize + grow)
+          const left = Math.round((worldWidth - columns * size) / 2)
+          const middle = restingY() - TITLE_GAP - fullSize * 2.5
+          const y = Math.round(middle - size * 2.5)
+          const pulse = calm ? 0 : 0.5 - 0.5 * Math.cos(clock * PULSE_SPEED)
+
+          block(left - 2, y - 3, columns * size + 4, size * 5 + 6, COLORS.background)
+          for (const [index, character] of [...text].entries()) {
+            const x = left + index * 4 * size
+            const lift = calm ? 0 : Math.round(Math.sin(clock * WAVE_SPEED - index * 0.6) * wave)
+            drawGlyph(character, x, y + lift, COLORS.line, size)
+            context.globalAlpha = Math.round(pulse * PULSE_STEPS) / PULSE_STEPS
+            drawGlyph(character, x, y + lift, COLORS.moon, size)
+            context.globalAlpha = 1
+          }
         }
 
-        if (state === "ready") drawTitle(START_TEXT)
-        if (state === "crashed") drawTitle(END_TEXT)
+        if (state === "ready") drawTitle(START_TEXT, 1, 0)
+        if (state === "crashed") {
+          const popFrame = Math.floor(sinceCrash / POP_FRAME_TIME)
+          drawTitle(END_TEXT, 0, calm ? 0 : (POP_SIZES[popFrame] ?? 0))
+        }
 
-        const scoreX = worldWidth - 26
+        const scoreX = worldWidth - SCORE_RIGHT
         if (best > 0) drawText(`HI ${String(best).padStart(5, "0")}`, scoreX - 36, 7, COLORS.muted)
         drawText(String(score).padStart(5, "0"), scoreX, 7, COLORS.line)
 

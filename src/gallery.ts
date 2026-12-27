@@ -5,6 +5,7 @@ export type GallerySketch = SketchDefinition<ContextType, ParamSchema>
 export interface SketchModule {
   default: GallerySketch
   panel?: boolean
+  createMusic?: () => Blob
 }
 
 const modules = import.meta.glob<SketchModule>("./sketches/**/*.ts")

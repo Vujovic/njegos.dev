@@ -58,65 +58,39 @@ onBeforeUnmount(() => {
 <template>
   <RouterLink to="/projects" class="back">← Projects</RouterLink>
   <template v-if="game">
-    <div class="heading">
-      <h1 class="title">{{ game.name }}</h1>
-      <button
-        v-if="sketch?.createMusic"
-        type="button"
-        class="sound"
-        :class="{ on: soundOn }"
-        :aria-pressed="soundOn"
-        aria-label="Sound"
-        @click="toggleSound"
-      >
-        <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
-          <path d="M0 4h2v4h-2zM2 3h1v6h-1zM3 2h1v8h-1zM4 1h1v10h-1z" />
-          <path v-if="soundOn" d="M7 4h1v4h-1zM9 2h1v1h1v6h-1v1h-1v-1h1v-6h-1z" />
-          <path v-else d="M7 4h1v1h-1zM8 5h1v2h-1zM7 7h1v1h-1zM9 4h1v1h-1zM9 7h1v1h-1z" />
-        </svg>
-      </button>
-    </div>
+    <h1 class="title">{{ game.name }}</h1>
     <div class="stage">
       <ClientOnly>
-        <Sketch v-if="sketch" :sketch="sketch.default" @ready="manager = $event" />
+        <Sketch v-if="sketch" :sketch="sketch.default" @ready="manager = $event">
+          <button
+            v-if="sketch.createMusic"
+            type="button"
+            class="sound"
+            :class="{ on: soundOn }"
+            :aria-pressed="soundOn"
+            aria-label="Sound"
+            @click="toggleSound"
+          >
+            <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+              <path d="M0 4h2v4h-2zM2 3h1v6h-1zM3 2h1v8h-1zM4 1h1v10h-1z" />
+              <path v-if="soundOn" d="M7 4h1v4h-1zM9 2h1v1h1v6h-1v1h-1v-1h1v-6h-1z" />
+              <path v-else d="M7 4h1v1h-1zM8 5h1v2h-1zM7 7h1v1h-1zM9 4h1v1h-1zM9 7h1v1h-1z" />
+            </svg>
+          </button>
+        </Sketch>
       </ClientOnly>
     </div>
   </template>
 </template>
 
 <style scoped>
-.heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.title {
+  font-size: 1.5rem;
   margin-bottom: var(--space-8);
 }
 
-.title {
-  font-size: 1.5rem;
-}
-
-.sound {
-  padding: var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  color: var(--color-text);
-  background: none;
-  cursor: pointer;
-}
-
-.sound.on {
-  color: var(--color-accent);
-}
-
-.sound svg {
-  display: block;
-  width: 1.5rem;
-  height: 1.5rem;
-  fill: currentColor;
-}
-
 .stage {
+  position: relative;
   height: calc(100svh - 13rem);
   min-height: 20rem;
   max-height: 48rem;
@@ -132,8 +106,32 @@ onBeforeUnmount(() => {
   -webkit-tap-highlight-color: transparent;
 }
 
+.sound {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  padding: 0.5rem;
+  border: 0;
+  color: #9ca8b4;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sound.on {
+  color: #ffac33;
+}
+
+.sound svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+  background: #121518;
+}
+
 @media (max-width: 48rem) {
-  .heading {
+  .title {
     margin-bottom: var(--space-4);
   }
 
