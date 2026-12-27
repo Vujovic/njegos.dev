@@ -12,7 +12,7 @@ dist
 dist-ssr
 *.local
 .vite-ssg-temp
-posters/
+/public/posters
 
 # Editor directories and files
 .vscode

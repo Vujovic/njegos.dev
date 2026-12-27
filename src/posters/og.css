@@ -1,0 +1,52 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+  width: 1200px;
+  height: 630px;
+  padding: 0 96px;
+  background: var(--color-bg);
+}
+
+.avatar {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  padding: 6px;
+}
+
+.avatar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--gradient-ring);
+}
+
+.avatar img {
+  display: block;
+  border: 8px solid var(--color-bg);
+  border-radius: 50%;
+}
+
+.name {
+  font-size: 56px;
+  line-height: 1.2;
+  color: var(--color-heading);
+}
+
+.role {
+  margin-top: 12px;
+  font-size: 26px;
+}
+
+.place {
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.summary {
+  margin-top: 32px;
+  font: 24px/1.5 var(--font-prose);
+}
