@@ -1,0 +1,22 @@
+{
+  "id": "/games/tram",
+  "name": "Tram",
+  "short_name": "Tram",
+  "description": "It's a classic snake game but it's a tram.",
+  "start_url": "/games/tram",
+  "scope": "/games/tram",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121518",
+  "theme_color": "#121518",
+  "icons": [
+    { "src": "/apps/tram/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/apps/tram/icon-540.png", "sizes": "540x540", "type": "image/png" },
+    {
+      "src": "/apps/tram/icon-540.png",
+      "sizes": "540x540",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

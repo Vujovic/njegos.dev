@@ -37,9 +37,12 @@ function themeStyle(project: Project) {
     <h2 class="games-title">Mini games</h2>
     <ul class="projects">
       <li v-for="game in games" :key="game.slug">
-        <RouterLink :to="`/games/${game.slug}`" class="project">
-          <h3 class="name">{{ game.name }}</h3>
-          <p class="description">{{ game.description }}</p>
+        <RouterLink :to="`/games/${game.slug}`" class="project has-icon">
+          <img :src="`/apps/${game.slug}/icon-180.png`" class="icon" alt="" />
+          <div class="text">
+            <h3 class="name">{{ game.name }}</h3>
+            <p class="description">{{ game.description }}</p>
+          </div>
         </RouterLink>
       </li>
     </ul>
